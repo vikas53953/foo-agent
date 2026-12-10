@@ -1,0 +1,19 @@
+[
+  {
+    "journey": "G1-first-run",
+    "features": [
+      "install",
+      "ai",
+      "name"
+    ],
+    "count": 1
+  },
+  {
+    "journey": "G2-chat",
+    "features": [
+      "chat",
+      "refusals"
+    ],
+    "count": 1
+  }
+]

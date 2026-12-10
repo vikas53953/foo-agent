@@ -1,0 +1,119 @@
+{
+  "status": "FAIL",
+  "sha": "098cf879afde3c5d82d70cb9b5c704316e2ff618",
+  "features": [
+    {
+      "feature": "install",
+      "name": "Install and open foo (the app as downloaded, restart, quit)",
+      "verdict": "broken",
+      "checkpoints": 5,
+      "broken": 1,
+      "wrong": 0
+    },
+    {
+      "feature": "ai",
+      "name": "Connect your AI (find it, your own key, a wrong key)",
+      "verdict": "not-reviewed",
+      "checkpoints": 2,
+      "broken": 0,
+      "wrong": 0
+    },
+    {
+      "feature": "name",
+      "name": "Name, face and vibe",
+      "verdict": "not-reviewed",
+      "checkpoints": 7,
+      "broken": 0,
+      "wrong": 0
+    },
+    {
+      "feature": "chat",
+      "name": "Just chatting, in your language",
+      "verdict": "not-reviewed",
+      "checkpoints": 37,
+      "broken": 0,
+      "wrong": 0
+    },
+    {
+      "feature": "settings",
+      "name": "Settings, by page or by asking",
+      "verdict": "not-tested",
+      "checkpoints": 0,
+      "broken": 0,
+      "wrong": 0
+    },
+    {
+      "feature": "refusals",
+      "name": "What batch 1 must refuse plainly (tasks, memory)",
+      "verdict": "not-reviewed",
+      "checkpoints": 4,
+      "broken": 0,
+      "wrong": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "Golden lane (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138225409760"
+    },
+    {
+      "name": "Full suite (windows-latest, shard 1/4)",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138224052019"
+    },
+    {
+      "name": "Full suite (windows-latest, shard 3/4)",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138224051807"
+    },
+    {
+      "name": "Full suite (windows-latest, shard 4/4)",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138224051735"
+    },
+    {
+      "name": "Screen change check",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138224051704"
+    },
+    {
+      "name": "Full suite (windows-latest, shard 2/4)",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138224051663"
+    },
+    {
+      "name": "Fast lane (ubuntu-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/vikas53953/foo-agent/actions/runs/45328604513/job/138224051357"
+    },
+    {
+      "name": "Installer smoke test on Vikas's PC",
+      "conclusion": "success"
+    }
+  ],
+  "reviewed": 0,
+  "checkpoints": 55,
+  "notRun": [
+    {
+      "where": "G1-first-run#6",
+      "what": "click (needs a real Anthropic API key; this run uses the signed-in Claude app)"
+    },
+    {
+      "where": "G1-first-run#7",
+      "what": "waitFor: a masked Secret box asks for the key; it says not to paste keys in the chat (needs a real Anthropic API key; this run uses the signed-in Claude app)"
+    },
+    {
+      "where": "G1-first-run#8",
+      "what": "fill (needs a real Anthropic API key; this run uses the signed-in Claude app)"
+    },
+    {
+      "where": "G1-first-run#9",
+      "what": "click (needs a real Anthropic API key; this run uses the signed-in Claude app)"
+    },
+    {
+      "where": "G1-first-run#10",
+      "what": "wait: Saved securely; the Anthropic key row shows works; the key itself is never shown (needs a real Anthropic API key; this run uses the signed-in Claude app)"
+    }
+  ]
+}

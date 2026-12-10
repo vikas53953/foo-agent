@@ -1,0 +1,4 @@
+=== G1-first-run ===
+{"journey":"G1-first-run","title":"Release gate: first open of the app Vikas downloads, real Claude key, a Hinglish name, a face and a vibe, then close and reopen","feature":"install","videos":["video/page@557934eab818597912b4e34467a60171.webm","video/page@a444ce21fbf87a4467ffed7c34309aff.webm"],"steps":34,"failed":1,"out":"C:\\Users\\vikasmit\\foo-pc-gate\\drive\\runs\\2026-12-10T18-55-37-273Z-G1-first-run"}
+=== G2-chat ===
+{"journey":"G2-chat","title":"Release gate: just chatting like a real person, in Hinglish, Hindi, Punjabi and with typos, while the AI takes its time","feature":"chat","videos":["video/page@d82686dbd9bd4dbed496363660096b0f.webm"],"steps":28,"failed":0,"out":"C:\\Users\\vikasmit\\foo-pc-gate\\drive\\runs\\2026-12-10T19-04-48-837Z-G2-chat"}
