@@ -22,7 +22,7 @@
   min-height: var(--s7);
   padding: var(--s0) var(--s1);
   border: 0;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--fg-1);
   text-align: left;

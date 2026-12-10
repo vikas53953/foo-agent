@@ -8,10 +8,11 @@
   max-width: calc(var(--s9) * 5);
   /* CR-0074 (FS01, F14): Grok menu card, radius 16, rows inset 6 from the edge. */
   padding: calc(var(--s0) + var(--s-1));
+  /* CR-0074 (Grok F03/F05): dark rounded floating panel, soft edge, deep shadow. */
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: var(--bg-raised);
-  box-shadow: var(--shadow-16);
+  box-shadow: var(--shadow-28);
   animation:
     menu-in var(--m-slow) var(--ease-spring),
     menu-fade var(--m-normal) var(--ease-in);
@@ -34,16 +35,16 @@
   min-height: var(--s7);
   padding: 0 var(--s2);
   border: 0;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--fg-1);
-  font: var(--t-body);
+  font: var(--t-small);
   text-align: start;
   cursor: default;
 }
 .item:hover,
 .item:focus {
-  background: var(--bg-hover);
+  background: var(--bg-selected);
 }
 .item:focus:not(:focus-visible) {
   outline: none;
@@ -66,6 +67,10 @@
   font: var(--t-caption);
   white-space: nowrap;
 }
+.item svg {
+  flex: none;
+  color: var(--fg-2);
+}
 .chevron {
   color: var(--fg-2);
 }
@@ -74,7 +79,7 @@
 }
 .separator {
   height: 1px;
-  margin: var(--s0) 0;
+  margin: var(--s0) var(--s1);
   background: var(--line);
 }
 @media (forced-colors: active) {
