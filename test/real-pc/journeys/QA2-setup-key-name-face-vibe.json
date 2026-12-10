@@ -24,13 +24,13 @@
       "css": "[data-testid=\"card-setup\"][data-row-id=\"ai_finder\"]",
       "timeoutMs": 60000,
       "shot": "finder",
-      "expect": "Find your AI card; the Anthropic key row offers to add the key",
+      "expect": "Find your AI card is on screen (the scan may still be running, so rows can say Looking); a key row offers to add a key, labelled Anthropic key or Your own key. Either label is right: this PC may use the signed-in Claude app",
       "feature": "ai"
     },
     {
       "do": "waitJs",
       "shot": "finder-tested",
-      "expect": "rows tested; the key row waits for a key",
+      "expect": "scan settled: no row still says Looking or Testing; each row shows found or a plain reason; a key row (Anthropic key or Your own key) waits for a key; Claude (your AI) may show as signed in",
       "feature": "ai",
       "js": "(()=>!document.querySelector('[data-testid=\"setup-ai-row\"] [data-state=\"testing\"], [data-testid=\"setup-ai-row\"] [data-state=\"looking\"]'))()",
       "timeoutMs": 75000,

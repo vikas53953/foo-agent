@@ -39,7 +39,7 @@
       "timeoutMs": 60000,
       "shot": "finder",
       "feature": "ai",
-      "expect": "Find your AI card: rows testing live; the Anthropic key row offers to add a key",
+      "expect": "Find your AI card: rows look or test live (mid-scan is fine at this step); a key row (Anthropic key or Your own key) offers to add a key",
       "ref": "UX-02-02"
     },
     {
