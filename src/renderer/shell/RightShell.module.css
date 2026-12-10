@@ -10,6 +10,7 @@
   min-height: 0;
   background: var(--bg-app);
   border-left: 1px solid var(--line);
+  /* CR-0074 (Grok F01): the panel header and sections carry no rules; cards separate the content. */
 }
 /* The shell's cell places the overlay (Shell.module.css); the sheet carries the shadow and slides in. */
 .panel[data-mode='overlay'] {
@@ -37,7 +38,7 @@
   gap: var(--s0);
   min-height: var(--header-h);
   padding: 0 var(--s3);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
 }
 .title {
   flex: 1;

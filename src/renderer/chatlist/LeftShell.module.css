@@ -6,7 +6,8 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border-right: 1px solid var(--line);
+  /* CR-0074 (Grok F01): no right edge line; one surface from the top strip to the footer (G4-settings#2). */
+  border-right: 0;
   background: var(--bg-sidebar-surface);
 }
 :global([data-bp='XS']) .left {
