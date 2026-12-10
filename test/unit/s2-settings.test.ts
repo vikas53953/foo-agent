@@ -2,7 +2,15 @@
 // card with no choice names the card, not the live lead line) and 05-2 §5.8.3 Secret box saved state (an AI key whose test
 // failed is not shown as saved securely). PC-gate notes G1-first-run#4, G4-settings#18, G5-wrong-key#8.
 import { describe, expect, it } from 'vitest';
-import { collapsedSummary, initialRows, rowSpins, rowsFromDetect } from '../../src/renderer/cards/setup/aiFinderModel';
+import {
+  collapsedSummary,
+  initialRows,
+  needsScan,
+  recalledFinderRows,
+  rememberFinderRows,
+  rowSpins,
+  rowsFromDetect,
+} from '../../src/renderer/cards/setup/aiFinderModel';
 import { keySaved, recordKeyVerdict, showSavedSecurely } from '../../src/renderer/cards/setup/keyVerdict';
 import { t } from '../../src/shared/copy/t';
 
@@ -51,5 +59,20 @@ describe('collapsed finder summary', () => {
     expect(collapsedSummary(undefined)).toBe(t('setup.ai_finder.label'));
     expect(collapsedSummary(undefined)).not.toBe(t('setup.ai_finder.lead'));
     expect(collapsedSummary('claude-cli')).toContain('Claude');
+  });
+});
+
+describe('a finder card that re-mounts keeps its scan (G4-settings#18)', () => {
+  it('remembers the settled rows of a card and does not scan again', () => {
+    const rows = rowsFromDetect([{ providerId: 'claude-cli', state: 'works', found: true, signedIn: true }] as never);
+    rememberFinderRows('k-old', rows);
+    expect(recalledFinderRows('k-old')).toEqual(rows);
+    expect(needsScan(recalledFinderRows('k-old'))).toBe(false);
+  });
+  it('scans when nothing is remembered or a row is still looking or testing', () => {
+    expect(recalledFinderRows('k-new')).toBeUndefined();
+    expect(needsScan(undefined)).toBe(true);
+    expect(needsScan(initialRows())).toBe(true);
+    expect(needsScan([{ id: 'claude-cli', state: 'testing', found: true }])).toBe(true);
   });
 });

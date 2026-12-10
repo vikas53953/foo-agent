@@ -54,6 +54,9 @@ import {
   VERIFY_LIMIT_MS,
   CLI_VERIFY_LIMIT_MS,
   isCliRow,
+  needsScan,
+  recalledFinderRows,
+  rememberFinderRows,
   dropMissingKeys,
   rowSpins,
   collapsedSummary,
@@ -167,8 +170,9 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
   const offlineNow = useStore(selectConnection) === 'offline';
   const timeZone = settings?.locale.timeZone ?? time.timeZone;
   const capPaise = settings?.money.aiCapPaise ?? 100_000;
-  const [rows, setRows] = useState<FinderRow[]>(initialRows);
-  const [timeUp, setTimeUp] = useState(false);
+  const [remembered] = useState(() => recalledFinderRows(card.id));
+  const [rows, setRows] = useState<FinderRow[]>(() => remembered ?? initialRows());
+  const [timeUp, setTimeUp] = useState(!needsScan(remembered));
   const [view, setView] = useState<View>({ kind: 'block' });
   const [needsHelper, setNeedsHelper] = useState<ProviderId[]>([]);
   const [keyWatch, setKeyWatch] = useState<{ id: KeyProviderId; cardId: string } | null>(null);
@@ -180,7 +184,8 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
   const rowsRef = useRef(rows);
   useLayoutEffect(() => {
     rowsRef.current = rows;
-  }, [rows]);
+    rememberFinderRows(card.id, rows);
+  }, [rows, card.id]);
   const listRef = useRef<HTMLDivElement>(null);
   const say = useThrottledAnnounce();
 
@@ -252,10 +257,10 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
   }, [test]);
 
   useEffect(() => {
-    void detect();
+    if (needsScan(remembered)) void detect();
     const settle = window.setTimeout(() => alive.current && setTimeUp(true), SETTLE_LIMIT_MS);
     return () => window.clearTimeout(settle);
-  }, [detect]);
+  }, [detect, remembered]);
 
   /** A helper the user went to install or sign in to: look again every 5 s and when the window regains focus. */
   const recheck = useCallback(async () => {
