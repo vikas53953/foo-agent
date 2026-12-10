@@ -90,11 +90,12 @@
   transform: scale(calc(1 - 0.03 * var(--motion-move, 1)));
 }
 .plus {
-  /* CR-0074 (F01): a plain "+" inside the pill. */
-  box-shadow: none;
+  /* CR-0074 (F01, FS01): "+" is a filled dark circle with a faint ring inside the pill; hover lifts the fill. */
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 .plus:hover {
-  background: var(--bg-hover);
+  background: var(--bg-pressed);
   color: var(--fg-1);
 }
 .plus:active,
