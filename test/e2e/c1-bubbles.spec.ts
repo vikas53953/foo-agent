@@ -182,7 +182,7 @@ test('AT-429 · the dark theme user bubble is #2C359A; light stays #0B0B10', asy
   const mine = page.getByTestId(TID.bubbleMe).last();
   await expect(mine).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  expect(await mine.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(11, 11, 16)');
+  expect(await mine.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(34, 34, 34)');
   await page.evaluate(() => (window as unknown as { __fooTest: { theme(t: string): Promise<unknown> } }).__fooTest.theme('dark'));
   // As m1-shell-main.spec.ts: Linux has no desktop theme bridge, so the media query is emulated there.
   if (process.platform !== 'win32') await page.emulateMedia({ colorScheme: 'dark' });

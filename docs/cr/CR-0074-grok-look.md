@@ -5,9 +5,9 @@
   ("start sprint 2 now on fully automatic mode").
 - **Spec sections touched by the build:** 02 F2 (colour table, light and dark), 02 F4 (radii; unchanged), 03 shell
   (sidebar, header, right panel), 04 messages and composer, 06 settings, 05 cards (first-run finder, Secret box).
-- **Status:** Proposed. Needs Vikas's DECISIONS X-line before the spec text and golden pictures change. Until then the
-  build lives on branch `claude/project-thread-hjrnox` (draft PR, never merged) and the checks that pin the old look stay
-  red on purpose (FID-11 colour table, golden lane).
+- **Status:** Approved by Vikas, 10 Dec 2026 19:11Z, DECISIONS X-230 (decision card "Approve CR-0074 so the Grok
+  colours become the official spec?" → "Yes, approve CR-0074"). Spec 02 F2 colour table now equals `design/tokens.json`;
+  e2e AT-429 (user bubble) and AT-320 (brand accent) follow it. Golden pictures change only through the bless workflow.
 
 ## (a) What changes
 
