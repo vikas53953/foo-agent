@@ -16,6 +16,14 @@ const fromBottom = (m: ScrollMetrics) => m.scrollHeight - m.scrollTop - m.client
 
 export const atBottom = (m: ScrollMetrics, threshold = STICK_THRESHOLD) => fromBottom(m) < threshold;
 
+/**
+ * After a scroll event: does the list still stick to the bottom? Reaching the end always sticks; only the user leaves it.
+ * The list's own scrolls (a follow landing short while rows are measured, the browser clamping scrollTop when the chips row
+ * or a taller composer goes) never do: reading them as "the user moved up" stopped the follow, so the Thinking row and the
+ * new reply sat under the composer (PC gate B1#19, G2-chat#5, #9). A jump away (find, quote, reveal) leaves on purpose.
+ */
+export const stillAtBottom = (a: { was: boolean; bottom: boolean; byUser: boolean }) => a.bottom || (a.was && !a.byUser);
+
 /** What to do when rows are added or a row grows. */
 export function onRowsAdded(a: { wasAtBottom: boolean; added: number; byUser: boolean }): { follow: boolean; addToCount: number } {
   if (a.byUser || a.wasAtBottom) return { follow: true, addToCount: 0 };

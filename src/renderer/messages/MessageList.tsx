@@ -315,6 +315,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
     [rows.length, v],
   );
   const stick = useStickToBottom(scrollRef, rows, target);
+  const { leaveBottom } = stick;
   sticking.current = () => stick.wasAtBottom.current;
   // M8 T7 (04 §1.6: the user's send always jumps to the end): a mirror's Send adds its marker there.
   const marks = useRef(mirrorDrafts.length);
@@ -629,14 +630,17 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
   useEffect(() => {
     if (!current) return;
     const i = rows.findIndex((r) => r.kind === 'message' && r.message.id === current.messageId);
-    if (i >= 0) v.scrollToIndex(i, { align: 'center' });
-  }, [current, rows, v]);
+    if (i < 0) return;
+    leaveBottom();
+    v.scrollToIndex(i, { align: 'center' });
+  }, [current, rows, v, leaveBottom]);
 
   // §6.4: a quote click scrolls to the original and highlights its row for 1600 ms.
   const highlightTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   jumpRef.current = (messageId: string) => {
     const i = rows.findIndex((r) => r.kind === 'message' && r.message.id === messageId);
     if (i < 0) return;
+    leaveBottom();
     v.scrollToIndex(i, { align: 'center' });
     setHighlight(messageId);
     clearTimeout(highlightTimer.current);
@@ -655,6 +659,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
         // 04-2 §23.4 (builder B): the pending strip's Show centres the card and focuses its row (the card group).
         const at = rows.findIndex((r) => r.kind === 'message' && r.message.cardId === target.cardId);
         if (at < 0) return;
+        leaveBottom();
         v.scrollToIndex(at, { align: 'center' });
         const row = () => scrollRef.current?.querySelector<HTMLElement>(`[data-index="${at}"][data-message-id]`);
         timer = setTimeout(() => row()?.focus(), motion.slow);
@@ -666,6 +671,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
       const i = checklist >= 0 ? checklist : rows.findIndex(isCard);
       const r = rows[i];
       if (!r || r.kind !== 'message') return;
+      leaveBottom();
       v.scrollToIndex(i, { align: 'center' });
       setFlashId(r.message.id);
       clearTimeout(timer);
@@ -677,7 +683,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
       window.removeEventListener(REVEAL_EVENT, reveal);
       clearTimeout(timer);
     };
-  }, [chat.id, rows, cards, v]);
+  }, [chat.id, rows, cards, v, leaveBottom]);
 
   const jump = () => {
     stick.resetCount();

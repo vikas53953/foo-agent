@@ -77,8 +77,12 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: var(--s0);
+  gap: var(--s1);
   margin: 0;
+  /* CR-0074 (F01): the money rows sit on a darker inset panel, label left and value right. */
+  padding: var(--s2) var(--s2);
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
 }
 .row {
   display: flex;
@@ -138,6 +142,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s1);
+}
+/* CR-0074 (F01): the first (approve) pill takes the line, "Not now" keeps its own width beside it. */
+.buttons > :first-child {
+  flex: 1;
 }
 .reason {
   display: flex;

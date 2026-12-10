@@ -188,17 +188,16 @@
   border-bottom-left-radius: var(--tail);
 }
 .me {
+  /* CR-0074 (F01): the user's message is a plain pill on the right, no shadow. */
   background: var(--bubble-me);
   color: var(--on-bubble-me);
-  box-shadow: var(--shadow-1);
+  box-shadow: none;
 }
 .them {
+  /* CR-0074 (F01): foo's bubble is a dark fill with a 1px subtle border (corners stay SV-01's 18 / 6 tail). */
+  border: 1px solid var(--line-strong);
   background: var(--bubble-foo);
   color: var(--on-bubble-foo);
-  box-shadow: var(--shadow-1);
-}
-:global([data-theme='dark']) .me,
-:global([data-theme='dark']) .them {
   box-shadow: none;
 }
 .me ::selection {
@@ -1075,11 +1074,12 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--fg-2);
+  /* CR-0074 (F01): a small grey steps line under the reply. */
+  color: var(--fg-3);
   font: var(--t-caption);
 }
 .workedButton:hover {
-  color: var(--fg-1);
+  color: var(--fg-2);
 }
 .steps {
   margin: 0;
