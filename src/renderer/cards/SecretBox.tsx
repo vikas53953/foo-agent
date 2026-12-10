@@ -24,7 +24,7 @@ import { IconButton } from '../ui/IconButton';
 import { cx } from '../ui/cx';
 import { CardButton } from './CardButton';
 import { CardFrame, CardTimeLabel, type CardTime } from './CardFrame';
-import { useShowSavedSecurely } from './setup/keyVerdict';
+import { keySaved, useShowSavedSecurely } from './setup/keyVerdict';
 import { listenSecretPrefill, peekSecretPrefill } from './secretPrefill';
 import { ctrlEnter, useCardAction } from './useCardAction';
 import a11y from '../a11y/a11y.module.css';
@@ -289,6 +289,7 @@ export function SecretBox({ card, time }: { card: CardRow; time: CardTime }) {
       invoke('secret:save', { requestId: card.id, kind: target.kind, name: target.name, fields }).then((r) => {
         if (r.ok) {
           forget();
+          keySaved(target.name);
           setReplacing(false);
           setFailure(null);
           announce(t('cards.secret.saved_announce'));

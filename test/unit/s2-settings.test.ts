@@ -3,7 +3,7 @@
 // failed is not shown as saved securely). PC-gate notes G1-first-run#4, G4-settings#18, G5-wrong-key#8.
 import { describe, expect, it } from 'vitest';
 import { collapsedSummary, initialRows, rowSpins, rowsFromDetect } from '../../src/renderer/cards/setup/aiFinderModel';
-import { recordKeyVerdict, showSavedSecurely } from '../../src/renderer/cards/setup/keyVerdict';
+import { keySaved, recordKeyVerdict, showSavedSecurely } from '../../src/renderer/cards/setup/keyVerdict';
 import { t } from '../../src/shared/copy/t';
 
 describe('own-key row never spins', () => {
@@ -32,8 +32,17 @@ describe('a failed key hides the saved-securely line', () => {
     expect(showSavedSecurely('login', 'openai-key')).toBe(true);
     recordKeyVerdict({ id: 'claude-cli', state: 'key_failed', found: true });
     expect(showSavedSecurely('ai_key', 'claude-cli')).toBe(true);
-    recordKeyVerdict({ id: 'openai-key', state: 'testing', found: true });
-    expect(showSavedSecurely('ai_key', 'openai-key')).toBe(false);
+  });
+  it('a key row that starts a new test, or a key saved again, drops the old failed mark', () => {
+    recordKeyVerdict({ id: 'google-key', state: 'key_failed', found: true });
+    recordKeyVerdict({ id: 'google-key', state: 'testing', found: true });
+    expect(showSavedSecurely('ai_key', 'google-key')).toBe(true);
+    recordKeyVerdict({ id: 'google-key', state: 'key_failed', found: true });
+    recordKeyVerdict({ id: 'google-key', state: 'slow', found: true });
+    expect(showSavedSecurely('ai_key', 'google-key')).toBe(true);
+    recordKeyVerdict({ id: 'google-key', state: 'key_failed', found: true });
+    keySaved('google-key');
+    expect(showSavedSecurely('ai_key', 'google-key')).toBe(true);
   });
 });
 

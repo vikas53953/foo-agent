@@ -45,7 +45,16 @@ import { MirrorDraftLine, RetentionLine, StatusLine, ThinkingRow } from './Marke
 import { useMirrorDrafts } from './mirrorDrafts'; // M8 T7
 import { buildRows, buildWaRows, estimateRow, firstUnreadId, type VRow } from './rows';
 import { layoutRows, type RowLayout } from './runs';
-import { followStreaming, MARK_READ_AFTER_MS, nearTop, rowVisible, showJump, unreadOpenTop, type ScrollMetrics } from './stickToBottom';
+import {
+  findJumpKey,
+  followStreaming,
+  MARK_READ_AFTER_MS,
+  nearTop,
+  rowVisible,
+  showJump,
+  unreadOpenTop,
+  type ScrollMetrics,
+} from './stickToBottom';
 import { Marked } from './Marked';
 import { parseBlocks, plainText } from './markdownParse';
 import { UnreadDivider } from './UnreadDivider';
@@ -626,14 +635,21 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
   };
 
   // Find: centre the current match (§3.6.3).
+  // Only a new current match jumps: rows changing under the same match (streaming) must not re-centre it or stop the follow.
   const current = find.index >= 0 ? find.matches[find.index] : undefined;
+  const findKey = findJumpKey(current, find.index);
+  const jumpedFind = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!current) return;
+    if (!current || findKey === jumpedFind.current) return;
     const i = rows.findIndex((r) => r.kind === 'message' && r.message.id === current.messageId);
     if (i < 0) return;
+    jumpedFind.current = findKey;
     leaveBottom();
     v.scrollToIndex(i, { align: 'center' });
-  }, [current, rows, v, leaveBottom]);
+  }, [current, findKey, rows, v, leaveBottom]);
+  useEffect(() => {
+    if (!findKey) jumpedFind.current = undefined;
+  }, [findKey]);
 
   // §6.4: a quote click scrolls to the original and highlights its row for 1600 ms.
   const highlightTimer = useRef<ReturnType<typeof setTimeout>>(undefined);

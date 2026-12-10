@@ -5,7 +5,7 @@
 // viewport shrinking (suggestion chips or a taller composer below it) is a change too: a list at the bottom stays there.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { VRow } from './rows';
-import { anchorAfterPrepend, atBottom, onRowsAdded, stillAtBottom, type ScrollMetrics } from './stickToBottom';
+import { anchorAfterPrepend, atBottom, onRowsAdded, stickAfterJump, stillAtBottom, type ScrollMetrics } from './stickToBottom';
 
 export interface StickTarget {
   scrollToEnd: () => void;
@@ -32,10 +32,22 @@ export function useStickToBottom(scrollRef: RefObject<HTMLElement | null>, rows:
     if (bottom) setNewCount(0);
   }, []);
 
-  /** The list jumps away from the end on purpose (find match, quote, Show): stop following until the end is reached again. */
+  /**
+   * The list jumps to a row on purpose (find match, quote, Show): stop following while the jump runs, so its own scroll events
+   * do not keep the follow, then re-read the bottom from the scroller once it has landed. A row already in view at the end
+   * fires no scroll event, and the list would otherwise sit at the bottom without following the next reply.
+   */
   const leaveBottom = useCallback(() => {
     wasAtBottom.current = false;
-  }, []);
+    requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (!el || wasAtBottom.current) return;
+      if (stickAfterJump({ scrollHeight: el.scrollHeight, scrollTop: el.scrollTop, clientHeight: el.clientHeight })) {
+        wasAtBottom.current = true;
+        setNewCount(0);
+      }
+    });
+  }, [scrollRef]);
 
   useLayoutEffect(() => {
     const el = scrollRef.current;

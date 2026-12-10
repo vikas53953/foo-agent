@@ -9,13 +9,31 @@ import type { FinderRow } from './aiFinderModel';
 const failed = new Set<string>();
 const listeners = new Set<() => void>();
 
-/** Called with every finder row change; a key row that finished a test sets or clears its failed mark. */
-export function recordKeyVerdict(row: FinderRow): void {
-  if (!row.id.endsWith('-key') || (row.state !== 'works' && row.state !== 'key_failed')) return;
-  if (failed.has(row.id) === (row.state === 'key_failed')) return;
-  if (row.state === 'key_failed') failed.add(row.id);
-  else failed.delete(row.id);
+const notify = () => {
   for (const l of listeners) l();
+};
+
+/** Set or drop one key's failed mark, telling the Secret boxes when it changed. */
+function mark(id: string, isFailed: boolean): void {
+  if (failed.has(id) === isFailed) return;
+  if (isFailed) failed.add(id);
+  else failed.delete(id);
+  notify();
+}
+
+/**
+ * Called with every finder row change. Only the latest test counts: a key row is marked while its last test ended in
+ * `key_failed`; any other state (a new test starting, works, slow, offline) drops the mark, so a re-tested key is not
+ * shown as failed from an older verdict.
+ */
+export function recordKeyVerdict(row: FinderRow): void {
+  if (!row.id.endsWith('-key')) return;
+  mark(row.id, row.state === 'key_failed');
+}
+
+/** The Secret box saved a key (new or replaced): the old verdict was for another key, so its failed mark goes. */
+export function keySaved(vaultName: string): void {
+  mark(vaultName, false);
 }
 
 /** The "✓ Saved securely" line shows unless this is an AI key whose last test failed. */

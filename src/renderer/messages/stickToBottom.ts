@@ -24,6 +24,16 @@ export const atBottom = (m: ScrollMetrics, threshold = STICK_THRESHOLD) => fromB
  */
 export const stillAtBottom = (a: { was: boolean; bottom: boolean; byUser: boolean }) => a.bottom || (a.was && !a.byUser);
 
+/**
+ * After a jump the list made (find, quote, reveal) has landed: re-read the bottom from the scroller. A target already in view
+ * at the end moves nothing, so no scroll event says the list is still at the bottom; the follow resumes from the geometry.
+ */
+export const stickAfterJump = (m: ScrollMetrics) => atBottom(m);
+
+/** Find jumps when its current match changes, never because rows changed under the same match (streaming, §3.6.3). */
+export const findJumpKey = (m: { messageId: string; start: number } | undefined, index: number): string | undefined =>
+  m ? `${index}|${m.messageId}|${m.start}` : undefined;
+
 /** What to do when rows are added or a row grows. */
 export function onRowsAdded(a: { wasAtBottom: boolean; added: number; byUser: boolean }): { follow: boolean; addToCount: number } {
   if (a.byUser || a.wasAtBottom) return { follow: true, addToCount: 0 };
