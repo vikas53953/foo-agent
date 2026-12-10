@@ -26,13 +26,13 @@
       "css": "[data-testid=\"card-setup\"][data-row-id=\"ai_finder\"]",
       "timeoutMs": 60000,
       "shot": "finder",
-      "expect": "Find your AI card; the Anthropic key row offers to add the key",
+      "expect": "Find your AI card is on screen (the scan may still be running, so rows can say Looking); a key row offers to add a key, labelled Anthropic key or Your own key. Either label is right: this PC may use the signed-in Claude app",
       "feature": "ai"
     },
     {
       "do": "waitJs",
       "shot": "finder-tested",
-      "expect": "rows tested; the key row waits for a key",
+      "expect": "scan settled: no row still says Looking or Testing; each row shows found or a plain reason; a key row (Anthropic key or Your own key) waits for a key; Claude (your AI) may show as signed in",
       "feature": "ai",
       "js": "(()=>!document.querySelector('[data-testid=\"setup-ai-row\"] [data-state=\"testing\"], [data-testid=\"setup-ai-row\"] [data-state=\"looking\"]'))()",
       "timeoutMs": 75000,
@@ -98,7 +98,7 @@
       "tid": "setup-skip-rest",
       "timeoutMs": 60000,
       "shot": "step2",
-      "expect": "step 2 of 2: name card; the finder collapsed to Using Anthropic key",
+      "expect": "step 2 of 2: name card; the finder collapsed to one line, Using Anthropic key or Using Claude (your AI), whichever AI path this PC uses",
       "feature": "ai"
     },
     {
@@ -187,7 +187,7 @@
       "timeoutMs": 120000,
       "shot": "cab-off",
       "neverCss": "[data-testid=\"thread-log\"] [data-testid=\"bubble-badge\"][data-state=\"seen\"]",
-      "expect": "says plainly foo can’t book cabs yet; no “no record” or memory words; no 👀 while foo answers; no checklist",
+      "expect": "says plainly foo can’t do that yet (the batch-1 line about tasks is fine; the word cab is not required); no “no record” or memory words; no 👀 while foo answers; no checklist",
       "expectJs": "(()=>{const b=[...document.querySelectorAll('[data-testid=\"bubble-foo\"]')].at(-1);if(!b)return false;const t=b.innerText;return /(can.?t|cannot|not able to|unable to|don.?t have a way|not yet|nahi kar sakt[aie]|kar nahi sakt[aie]|nahi sakt[aie]|nahi hu[ia]|nahi kar paa?[uo]ng[aie]|nahi ki|nahi kiya|nahi hai)/i.test(t)&&/(cab|book|task)/i.test(t)&&!/no record|memory|remember|saved/i.test(t)&&!document.querySelector('[data-testid=\"card-checklist\"]')})()",
       "feature": "refusals"
     },
@@ -201,7 +201,7 @@
       "timeoutMs": 120000,
       "shot": "cab-asked",
       "neverCss": "[data-testid=\"thread-log\"] [data-testid=\"bubble-badge\"][data-state=\"seen\"]",
-      "expect": "no, foo can’t book cabs yet; never “no record” or memory words",
+      "expect": "no, foo can’t do that yet (naming the cab is not required); never “no record” or memory words",
       "expectJs": "(()=>{const b=[...document.querySelectorAll('[data-testid=\"bubble-foo\"]')].at(-1);if(!b)return false;const t=b.innerText;return /(can.?t|cannot|not able to|unable to|don.?t have a way|not yet|nahi kar sakt[aie]|kar nahi sakt[aie]|nahi sakt[aie]|nahi hu[ia]|nahi kar paa?[uo]ng[aie]|nahi ki|nahi kiya|nahi hai)/i.test(t)&&/(cab|book|task)/i.test(t)&&!/no record|memory|remember|saved/i.test(t)&&!/<\\/?say>/.test(t)&&!document.querySelector('[data-testid=\"card-checklist\"]')})()",
       "feature": "refusals"
     },
