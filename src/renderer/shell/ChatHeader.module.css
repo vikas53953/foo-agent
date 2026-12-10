@@ -3,7 +3,7 @@
 /* CR-0074 (Grok F01): no bottom line; three cells (lead · centred pill · actions), the pill a rounded `--bg-raised` capsule. */
 .header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
   align-items: center;
   gap: var(--s1);
   min-height: var(--header-h);
