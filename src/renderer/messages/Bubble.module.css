@@ -943,6 +943,7 @@
   padding: 0 var(--s0);
   border-radius: var(--r-full);
   background: var(--bg-raised);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-16);
   /* §F7.1: the picker springs from the bubble (ReactionPicker sets transform-origin at the bubble's edge). */
   animation: picker-in var(--m-spring) var(--ease-spring);
@@ -952,9 +953,6 @@
     opacity: 0;
     transform: scale(calc(1 - 0.08 * var(--motion-move, 1)));
   }
-}
-:global([data-theme='dark']) .picker {
-  border: 1px solid var(--line);
 }
 .pickerOption,
 .pickerMore {

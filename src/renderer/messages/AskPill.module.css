@@ -6,6 +6,7 @@
 }
 .pill {
   background: var(--bg-raised);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-16);
 }
 .pill:hover {
