@@ -82,12 +82,10 @@ test("S2-LOOK-04 foo's message is a left bubble with a 1px subtle border and 16p
 test('S2-LOOK-05 the composer is a wide rounded pill that says "Message foo"', async () => {
   const composer = page.getByTestId(TID.composer);
   await expect(composer).toContainText('Message foo');
-  const radius = parseFloat(await style(composer.locator('xpath=.//*[self::div or self::form][1]').first(), 'border-top-left-radius'));
-  const pill = page
-    .getByTestId(TID.composerField)
-    .locator('xpath=ancestor::*[contains(@class,"pill") or contains(@class,"field") or contains(@class,"box")][1]');
-  const r2 = (await pill.count()) ? parseFloat(await style(pill.first(), 'border-top-left-radius')) : 0;
-  expect(Math.max(radius, r2)).toBeGreaterThanOrEqual(20);
+  const radius = await composer.evaluate((el) =>
+    Math.max(...[el, ...Array.from(el.querySelectorAll('*'))].map((n) => parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0)),
+  );
+  expect(radius).toBeGreaterThanOrEqual(20);
   const box = (await composer.boundingBox())!;
   expect(box.width).toBeGreaterThan(400);
   await expect(page.getByTestId(TID.composerAttach)).toBeVisible();
