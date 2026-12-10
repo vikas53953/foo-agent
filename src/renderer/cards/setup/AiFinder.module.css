@@ -3,7 +3,9 @@
  * --t-caption-strong --fg-1 [X-179: replaced by the §F17.6 logo tile, 32 `--logo`, `--r-sm`, `--logo-bg`, 1px `--line`], name --t-body-strong, detail --t-small --fg-2, status right with a 16px spinner ring or icon, tones
  * --fg-3 / --ok / --warn / --bad, Secondary 32px row controls; 12 between rows and the choice line, 8 between the line, the
  * buttons and the note; note --t-caption --fg-3; offline strip in the Warn banner style, 40 high, inside the card), 06 §0.4
- * Row group (1px --line, --r-lg, --bg-app, 1px --line dividers inset 16px left). The width 520 is the --dialog-md token. */
+ * Row group (1px --line, --r-lg, --bg-app, 1px --line dividers inset 16px left). The width 520 is the --dialog-md token.
+ * Sprint 2 (CR-0074, Grok F00): the rows sit in one sunken rounded block with no outline or rules; row buttons are
+ * borderless dark pills. */
 .setup.setup {
   width: var(--dialog-md);
 }
@@ -15,9 +17,9 @@
 .rows {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--bg-app);
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
   overflow: hidden;
 }
 .row {
@@ -34,7 +36,7 @@
   top: 0;
   left: var(--s3);
   right: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid transparent;
 }
 .row:focus-visible {
   border-radius: var(--r-sm);
@@ -161,16 +163,16 @@
 .action {
   flex: none;
   height: var(--btn-h-sm);
-  padding: 0 var(--s2);
-  border: 1px solid var(--line-strong);
+  padding: 0 var(--s3);
+  border: none;
   border-radius: var(--r-full);
-  background: var(--bg-raised);
+  background: var(--bg-hover);
   color: var(--fg-1);
-  font: var(--t-body);
+  font: var(--t-body-strong);
   white-space: nowrap;
 }
 .action:hover {
-  background: var(--bg-hover);
+  background: var(--bg-pressed);
 }
 .action:active {
   background: var(--bg-pressed);
@@ -234,7 +236,15 @@
   color: var(--fg-2);
 }
 .summaryText {
+  /* QA4-settings-batch1#12: the checkmark sits on the line with its words. */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
   min-width: 0;
+}
+.summaryText > svg {
+  flex: none;
+  color: var(--ok);
 }
 .spacer {
   flex: 1;

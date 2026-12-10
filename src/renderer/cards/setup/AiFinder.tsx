@@ -29,6 +29,7 @@ import { CardButton } from '../CardButton';
 import { CardFrame, CardTimeLabel, type CardTime } from '../CardFrame';
 import cardStyles from '../Card.module.css';
 import { logoFor } from './aiLogos';
+import { recordKeyVerdict } from './keyVerdict';
 import { CapDialog } from '../lazyCapDialogs';
 import { FinderChoice } from './FinderChoice';
 import {
@@ -54,6 +55,8 @@ import {
   CLI_VERIFY_LIMIT_MS,
   isCliRow,
   dropMissingKeys,
+  rowSpins,
+  collapsedSummary,
   type FinderRow,
   type RowAction,
   type RowId,
@@ -115,10 +118,10 @@ export function AiFinder({ card, time }: { card: CardRow; time: CardTime }) {
         {using ? (
           <span className={styles.summaryText}>
             <Icon name="Checkmark" size={16} />
-            {t('setup.ai_finder.chosen', { AI: AI_NAME[using] })}
+            <span>{collapsedSummary(using)}</span>
           </span>
         ) : (
-          <span className={styles.summaryText}>{t('setup.ai_finder.lead')}</span>
+          <span className={styles.summaryText}>{collapsedSummary(using)}</span>
         )}
         <span className={styles.spacer} />
         <CardTimeLabel {...time} />
@@ -192,6 +195,7 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
     (row: FinderRow) => {
       if (!alive.current) return;
       setRows((cur) => upsertRow(cur, row));
+      recordKeyVerdict(row);
       const status = rowStatus(row, timeZone);
       if (status) say(t('setup.ai_finder.row.announce', { AI: rowName(row), status }));
     },
@@ -691,7 +695,7 @@ function FinderRowView({
   const status = needsHelper ? '' : rowStatus(row, timeZone);
   const action = needsHelper ? null : rowAction(row);
   const tone = rowTone(row);
-  const spinning = row.state === 'looking' || row.state === 'testing';
+  const spinning = rowSpins(row);
   // "✓ works" lands only on a live test passing (Testing → works), not when a row mounts already working.
   const [prev, setPrev] = useState(row.state);
   const [landed, setLanded] = useState(false);

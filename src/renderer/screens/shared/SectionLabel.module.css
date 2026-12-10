@@ -1,8 +1,7 @@
-/* Spec: 06 §0.4 Section label (--t-caption-strong, uppercase, +0.08em, --fg-3; 24px above, 8px below). */
+/* Spec: 06 §0.4 Section label (--t-caption-strong, uppercase, +0.08em, --fg-3; 24px above, 8px below). Sprint 2 (CR-0074,
+ * Grok F06): sentence case in --t-small --fg-2, set in from the group's edge. */
 .label {
-  margin: var(--s5) 0 var(--s1);
-  font: var(--t-caption-strong);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-3);
+  margin: var(--s5) 0 var(--s1) var(--s1);
+  font: var(--t-small);
+  color: var(--fg-2);
 }

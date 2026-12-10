@@ -227,3 +227,13 @@ export function upsertRow(rows: readonly FinderRow[], row: FinderRow): FinderRow
 export function dropMissingKeys(rows: readonly FinderRow[], detect: readonly DetectRow[]): FinderRow[] {
   return rows.filter((r) => !isKeyProvider(r.id) || detect.some((d) => d.providerId === r.id && d.found));
 }
+
+/**
+ * Whether the row shows the Looking/Testing spinner. A row that offers its button ("Your own key", a key found only in the
+ * environment) is waiting for the user, not testing, so it never spins (PC gate G1-first-run#4).
+ */
+export const rowSpins = (r: FinderRow): boolean => (r.state === 'looking' || r.state === 'testing') && rowAction(r) === null;
+
+/** The collapsed card's line: "✓ Using {AI} (your AI)" after a choice, else the card's name (not the live lead line). */
+export const collapsedSummary = (using: ProviderId | undefined): string =>
+  using ? t('setup.ai_finder.chosen', { AI: AI_NAME[using] }) : t('setup.ai_finder.label');

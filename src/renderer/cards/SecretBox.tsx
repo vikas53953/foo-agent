@@ -24,6 +24,7 @@ import { IconButton } from '../ui/IconButton';
 import { cx } from '../ui/cx';
 import { CardButton } from './CardButton';
 import { CardFrame, CardTimeLabel, type CardTime } from './CardFrame';
+import { useShowSavedSecurely } from './setup/keyVerdict';
 import { listenSecretPrefill, peekSecretPrefill } from './secretPrefill';
 import { ctrlEnter, useCardAction } from './useCardAction';
 import a11y from '../a11y/a11y.module.css';
@@ -212,6 +213,7 @@ type Action = 'save' | 'cancel' | 'remove';
 
 export function SecretBox({ card, time }: { card: CardRow; time: CardTime }) {
   const p = card.payload as unknown as SecretPayload;
+  const savedSecurely = useShowSavedSecurely(p.secretKind, p.vaultName);
   const agentName = useStore(selectAgentName);
   const fields = p.fields?.length ? p.fields : DEFAULT_FIELDS[p.secretKind];
   const [moved, setMoved] = useState(() => peekSecretPrefill(card.id) !== null);
@@ -446,10 +448,13 @@ export function SecretBox({ card, time }: { card: CardRow; time: CardTime }) {
   } else if (state === 'saved' && !isCode(p.secretKind)) {
     body = (
       <>
-        <span className={box.done}>
-          <Icon name="Checkmark" size={16} />
-          {savedLine}
-        </span>
+        {/* G5-wrong-key#8: an AI key whose test failed is never shown as "Saved securely"; its finder row says why. */}
+        {savedSecurely && (
+          <span className={box.done}>
+            <Icon name="Checkmark" size={16} />
+            <span>{savedLine}</span>
+          </span>
+        )}
         <div className={box.saved} data-testid={TID.cardSecretSaved}>
           <span className={box.savedName}>
             <Icon name="Key" size={16} />
