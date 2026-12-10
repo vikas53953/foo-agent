@@ -1,0 +1,4 @@
+{"t":1796931125105,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796931263341,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":5164}
+{"t":1796931274889,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"codex-cli:UNKNOWN","ms":11536}
+{"t":1796931644420,"lvl":"info","mod":"main","evt":"APP_STARTED"}
