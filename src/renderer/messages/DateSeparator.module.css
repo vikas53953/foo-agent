@@ -15,6 +15,11 @@
   color: var(--fg-2);
   white-space: nowrap;
 }
+/* CR-0074 (F01): the in-list separator is small centred grey text, no chip box; the floating sticky chip keeps its fill. */
+.row .chip {
+  background: transparent;
+  color: var(--fg-3);
+}
 .sticky {
   position: absolute;
   top: var(--s1);
