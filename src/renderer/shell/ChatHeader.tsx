@@ -6,7 +6,6 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { t } from '../../shared/copy/t';
-import { motion } from '../../shared/tokens';
 import { TID } from '../../shared/testids';
 import type { ChatRow, JobRow, View } from '../../shared/types';
 import { invoke } from '../ipc/client';
@@ -20,7 +19,6 @@ import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { IconButton } from '../ui/IconButton';
 import { Menu, type MenuEntry } from '../ui/Menu';
-import { cx } from '../ui/cx';
 // M8 T3
 import { C08 } from '../screens/confirms/C08';
 import { C13 } from '../screens/confirms/C13'; // CR-0030
@@ -29,6 +27,7 @@ import { openChat } from './actions';
 import styles from './ChatHeader.module.css';
 import { hasLiveBrowser } from './doingNowRows';
 import { SelectionBar } from './SelectionBar';
+import { StatusText } from './StatusText';
 import { quietUntil, statusLine } from './statusLine';
 import { useLayout } from './layout';
 import { useRightShell } from './useRightShell';
@@ -281,46 +280,51 @@ function HeaderBar({ chat, findOpen }: { chat: ChatRow; findOpen: boolean }) {
 
   return (
     <div ref={rootRef} className={styles.header} data-testid={TID.chatHeader} data-compact={compact || undefined}>
-      {bp === 'XS' && (
-        <IconButton
-          icon="ArrowLeft"
-          label={t('chat_header.back.label')}
-          data-testid={TID.chatHeaderBack}
-          className={styles.back}
-          onClick={() => setXsPane('list')}
-        />
-      )}
-      <button
-        type="button"
-        className={styles.avatar}
-        data-testid={TID.chatHeaderAvatar}
-        aria-label={t('chat_header.menu.profile')}
-        onClick={() => navigate(profileView(chat))}
-      >
-        <Avatar
-          face={chat.face}
-          name={chat.title}
-          kind={chat.kind}
-          size="header"
-          color={chat.colorToken ?? chat.helper?.color}
-          members={members}
-          mood={mood}
-        />
-      </button>
-      <div className={styles.text}>
-        {pill ? (
-          <div className={styles.nameRow}>
-            {heading}
-            <span className={styles.stepPill} data-testid={TID.setupStepPill}>
-              {pill}
-            </span>
-          </div>
-        ) : (
-          heading
+      {/* CR-0074 (Grok F01): three cells, back (XS) at left, the face + name pill centred, the actions at right. */}
+      <div className={styles.lead}>
+        {bp === 'XS' && (
+          <IconButton
+            icon="ArrowLeft"
+            label={t('chat_header.back.label')}
+            data-testid={TID.chatHeaderBack}
+            className={styles.back}
+            onClick={() => setXsPane('list')}
+          />
         )}
-        <div role="status" className={styles.status} data-testid={TID.chatHeaderStatus} data-state={status.tone} data-row={status.row}>
-          {status.dot && <span className={styles.dot} aria-hidden />}
-          <StatusText text={status.text} chatId={chat.id} />
+      </div>
+      <div className={styles.pill}>
+        <button
+          type="button"
+          className={styles.avatar}
+          data-testid={TID.chatHeaderAvatar}
+          aria-label={t('chat_header.menu.profile')}
+          onClick={() => navigate(profileView(chat))}
+        >
+          <Avatar
+            face={chat.face}
+            name={chat.title}
+            kind={chat.kind}
+            size="header"
+            color={chat.colorToken ?? chat.helper?.color}
+            members={members}
+            mood={mood}
+          />
+        </button>
+        <div className={styles.text}>
+          {pill ? (
+            <div className={styles.nameRow}>
+              {heading}
+              <span className={styles.stepPill} data-testid={TID.setupStepPill}>
+                {pill}
+              </span>
+            </div>
+          ) : (
+            heading
+          )}
+          <div role="status" className={styles.status} data-testid={TID.chatHeaderStatus} data-state={status.tone} data-row={status.row}>
+            {status.dot && <span className={styles.dot} aria-hidden />}
+            <StatusText text={status.text} chatId={chat.id} />
+          </div>
         </div>
       </div>
       <div className={styles.actions}>
@@ -431,31 +435,5 @@ function HeaderBar({ chat, findOpen }: { chat: ChatRow; findOpen: boolean }) {
         />
       )}
     </div>
-  );
-}
-
-/**
- * 02 §F7.1 (CR-0021): the status line cross-fades: the new words fade in over the old ones, which leave in `motion.normal`
- * with --ease-out. Opening another chat swaps the line at once (the chat switch has its own motion).
- */
-function StatusText({ text, chatId }: { text: string; chatId: string }) {
-  const [shown, setShown] = useState<{ text: string; chatId: string; prev: string | null }>({ text, chatId, prev: null });
-  if (shown.text !== text || shown.chatId !== chatId) setShown({ text, chatId, prev: shown.chatId === chatId ? shown.text : null });
-  useEffect(() => {
-    if (shown.prev === null) return;
-    const id = setTimeout(() => setShown((s) => ({ ...s, prev: null })), motion.normal);
-    return () => clearTimeout(id);
-  }, [shown.prev]);
-  return (
-    <span className={styles.statusStack}>
-      {shown.prev !== null && (
-        <span className={cx(styles.statusText, styles.statusOld)} aria-hidden>
-          {shown.prev}
-        </span>
-      )}
-      <span key={text} className={cx(styles.statusText, shown.prev !== null && styles.statusNew)}>
-        {text}
-      </span>
-    </span>
   );
 }

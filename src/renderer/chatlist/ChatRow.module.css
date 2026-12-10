@@ -14,7 +14,7 @@
   min-height: var(--row-chat);
   margin: 0 var(--s1);
   padding: 0 var(--s2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-lg); /* CR-0074 (Grok F01): the rounded-square tile fill */
   color: var(--fg-1);
   cursor: default;
   user-select: none;
@@ -66,6 +66,7 @@
   background: var(--bg-selected);
 }
 .row.selected::before {
+  display: none; /* CR-0074 (Grok F01): the selected row is a soft fill, no accent bar */
   content: '';
   position: absolute;
   left: 0;
