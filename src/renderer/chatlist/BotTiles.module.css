@@ -31,8 +31,9 @@
   opacity: 0.5;
 }
 .tile:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline: var(--focus-outer-w) solid var(--focus-outer);
+  outline-offset: calc(var(--focus-outer-w) * -1);
+  box-shadow: inset 0 0 0 calc(var(--focus-outer-w) + var(--focus-inner-w)) var(--focus-inner);
 }
 .name {
   font: var(--t-caption);

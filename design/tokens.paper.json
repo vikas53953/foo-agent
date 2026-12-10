@@ -324,7 +324,7 @@
   },
   "--fg-1": {
     "type": "color",
-    "light": "#0D0D0D",
+    "light": "#0B0B10",
     "dark": "#F5F5F5"
   },
   "--fg-2": {

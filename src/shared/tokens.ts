@@ -53,7 +53,7 @@ export const tokens = { colors: {
     "dark": "rgba(0,0,0,.88)"
   },
   "--fg-1": {
-    "light": "#0D0D0D",
+    "light": "#0B0B10",
     "dark": "#F5F5F5"
   },
   "--fg-2": {
@@ -241,8 +241,8 @@ export const tokens = { colors: {
     "dark": "#E3F0FF"
   },
   "--sel-fg": {
-    "light": "#0D0D0D",
-    "dark": "#0D0D0D"
+    "light": "#0B0B10",
+    "dark": "#0B0B10"
   },
   "--sel-bg-on-me": {
     "light": "#0D7EF8",
