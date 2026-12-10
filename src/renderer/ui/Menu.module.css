@@ -6,9 +6,10 @@
   flex-direction: column;
   min-width: calc(var(--s9) * 3.5);
   max-width: calc(var(--s9) * 5);
-  padding: var(--s0);
+  /* CR-0074 (FS01, F14): Grok menu card, radius 16, rows inset 6 from the edge. */
+  padding: calc(var(--s0) + var(--s-1));
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
   background: var(--bg-raised);
   box-shadow: var(--shadow-16);
   animation:

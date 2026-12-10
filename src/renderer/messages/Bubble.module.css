@@ -512,18 +512,28 @@
 /* ---- hover toolbar (§9.2) */
 .toolbar {
   position: absolute;
-  top: 0;
+  top: 50%;
   display: flex;
-  gap: var(--s0);
+  align-items: center;
+  gap: 0;
+  transform: translateY(-50%);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--m-fast) var(--ease-standard);
 }
+/* CR-0074 (FS01): a subtle tray 6px beside the bubble, vertically centred; small grey icons that brighten on hover. */
 .toolbar[data-side='me'] {
-  right: calc(100% + var(--s1));
+  right: calc(100% + var(--s0) + var(--s-1));
 }
 .toolbar[data-side='them'] {
-  left: calc(100% + var(--s1));
+  left: calc(100% + var(--s0) + var(--s-1));
+}
+.toolbar .toolButton {
+  color: var(--fg-3);
+}
+.toolbar .toolButton:hover,
+.toolbar .toolButton:focus-visible {
+  color: var(--fg-1);
 }
 .row:hover .toolbar,
 .row:focus-within .toolbar,
@@ -1155,13 +1165,14 @@
   font: inherit;
   text-decoration: underline;
 }
+/* CR-0074 (FS02): plain grey text naming the step, 10px from its lead, a white shimmer band; no chrome. */
 .statusLine {
   display: flex;
   align-items: center;
-  gap: var(--s1);
+  gap: calc(var(--s1) + var(--s-1));
   padding-top: var(--s0);
-  font: var(--t-small);
-  color: var(--fg-2);
+  font: var(--t-body);
+  color: var(--fg-3);
 }
 .statusLine[data-indent] {
   padding-left: calc(var(--avatar-inline) + var(--s1));
