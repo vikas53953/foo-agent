@@ -2,7 +2,7 @@
 // is applied and logged once per chat per session), 03-shell-1 §3.4.4 (chip counts), §3.4.8 (order), 08-1 §3.3
 // (chat:upsert, chat:removed). Selectors return stable values; list selectors return id arrays for useShallow.
 import type { ChatRow } from '../../shared/types';
-import { chipCounts, isFolded, visibleChats, type ChipCounts } from '../chatlist/rules';
+import { chipCounts, groupCounts, isFolded, visibleChats, type ChipCounts } from '../chatlist/rules';
 import type { RootState } from './index';
 
 export interface ChatsState {
@@ -59,6 +59,9 @@ export const selectOrderedChatIds = (s: RootState): string[] => visibleChats(row
 
 /** Chip counts (§3.4.4). Returns a new object; read the two numbers separately or use useShallow. */
 export const selectChipCounts = (s: RootState): ChipCounts => chipCounts(rowsOf(s), s.live.now);
+
+/** CR-0074 group-row counts for all four filters. Returns a new object; use with useShallow. */
+export const selectGroupCounts = (s: RootState) => groupCounts(rowsOf(s), s.live.now);
 
 export const selectFooChatId = (s: RootState): string | null =>
   s.chats.order.find((id) => s.chats.byId[id]?.kind === 'foo' && !s.chats.byId[id]?.private) ?? null;

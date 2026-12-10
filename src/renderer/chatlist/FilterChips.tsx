@@ -9,7 +9,7 @@ import { t } from '../../shared/copy/t';
 import { TID } from '../../shared/testids';
 import type { ChatFilter } from '../../shared/types';
 import { setChatFilter, useStore } from '../store/index';
-import { selectChipCounts } from '../store/chats';
+import { selectGroupCounts } from '../store/chats';
 import { selectChatFilter } from '../store/ui';
 import { cx } from '../ui/cx';
 import { Icon } from '../ui/Icon';
@@ -24,7 +24,7 @@ const CHIPS: { id: ChatFilter; tid: keyof typeof TID; label: () => string; count
 
 export function FilterChips() {
   const selected = useStore(selectChatFilter);
-  const counts = useStore(useShallow(selectChipCounts));
+  const counts = useStore(useShallow(selectGroupCounts));
   const ref = useRef<HTMLDivElement>(null);
   const highlight = useRef<HTMLSpanElement>(null);
 
@@ -87,9 +87,10 @@ export function FilterChips() {
       <span ref={highlight} className={styles.highlight} aria-hidden="true" />
       {CHIPS.map((c) => {
         const on = selected === c.id;
-        const n = c.id === 'needs_you' ? counts.needs_you : c.id === 'working' ? counts.working : 0;
+        const n = counts[c.id];
         const label = c.label();
-        const showCount = c.counted && n >= 1;
+        // CR-0074 (F01): every group row shows its count at the right; the spoken name keeps §3.4.4's rule
+        const named = c.counted && n >= 1;
         return (
           <button
             key={c.id}
@@ -100,12 +101,14 @@ export function FilterChips() {
             className={cx(styles.chip, on && styles.on)}
             data-testid={TID[c.tid]}
             data-state={on ? 'on' : 'off'}
-            {...(showCount ? { 'aria-label': t('chatlist.filter.name', { label, count: n }) } : {})}
+            {...(named ? { 'aria-label': t('chatlist.filter.name', { label, count: n }) } : {})}
             onClick={() => setChatFilter(c.id)}
           >
             {on && <Icon name="Checkmark" size={16} className={styles.hcCheck} />}
             <span>{label}</span>
-            {showCount && <span className={styles.count}>{n}</span>}
+            <span className={styles.count} aria-hidden="true">
+              {n}
+            </span>
           </button>
         );
       })}

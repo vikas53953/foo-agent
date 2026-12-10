@@ -5,6 +5,7 @@
   gap: var(--s1);
   padding: var(--s1) var(--s3);
   overflow-x: auto;
+  scrollbar-width: none; /* F01/F31: the tile row scrolls without a visible bar */
   flex: none;
 }
 .tile {

@@ -1,5 +1,5 @@
 /* Spec: 03-shell-1 §3.4.4 filter chips, restyled for sprint 2 (CR-0074, Grok board F01): the chips are plain rows stacked
-   down the sidebar, 40 high, label left in `--t-body` `--fg-1`, count right-aligned in `--fg-2`, tabular; hover `--bg-hover`,
+   down the sidebar, 40 high, label left in `--t-small` `--fg-2` (`--fg-1` on hover/selected), every row's count right-aligned in `--fg-3`, tabular; hover `--bg-hover`,
    pressed `--bg-pressed`, selected `--bg-selected` with `--r-md`. The Checkmark shows in high contrast only.
    02 §F7.1 [X-179]: at Full one `.highlight` fill slides to the selected row with `--ease-spring-soft`; Basic, Off and high
    contrast keep the row's own fill. */
@@ -21,12 +21,12 @@
   border: 0;
   background: transparent;
   color: var(--chip-fg);
-  font: var(--t-body);
+  font: var(--t-small);
   font-variant-numeric: tabular-nums;
   text-align: left;
   white-space: nowrap;
   isolation: isolate;
-  --chip-fg: var(--fg-1);
+  --chip-fg: var(--fg-2);
   --chip-fill: transparent;
 }
 .chip::before {
@@ -44,15 +44,19 @@
 .chip:active {
   --chip-fill: var(--bg-pressed);
 }
+.chip:hover,
+.chip.on {
+  --chip-fg: var(--fg-1);
+}
 .chip.on,
 .chip.on:hover,
 .chip.on:active {
   --chip-fill: var(--bg-selected);
 }
-/* F01: the count sits at the right edge of its row. */
+/* F01: every group row carries its count at the right edge, quieter than the label. */
 .count {
   margin-left: auto;
-  color: var(--fg-2);
+  color: var(--fg-3);
 }
 .chip:focus-visible {
   outline: none;
