@@ -2,8 +2,9 @@
 // card with no choice names the card, not the live lead line) and 05-2 §5.8.3 Secret box saved state (an AI key whose test
 // failed is not shown as saved securely). PC-gate notes G1-first-run#4, G4-settings#18, G5-wrong-key#8.
 import { describe, expect, it } from 'vitest';
-import { collapsedSummaryKey, initialRows, rowSpins, rowsFromDetect } from '../../src/renderer/cards/setup/aiFinderModel';
-import { clearKeyVerdicts, keyVerdict, recordKeyVerdict, showSavedSecurely } from '../../src/renderer/cards/setup/keyVerdict';
+import { collapsedSummary, initialRows, rowSpins, rowsFromDetect } from '../../src/renderer/cards/setup/aiFinderModel';
+import { recordKeyVerdict, showSavedSecurely } from '../../src/renderer/cards/setup/keyVerdict';
+import { t } from '../../src/shared/copy/t';
 
 describe('own-key row never spins', () => {
   it('while the other rows are Looking, only they show a spinner', () => {
@@ -20,26 +21,26 @@ describe('own-key row never spins', () => {
 
 describe('a failed key hides the saved-securely line', () => {
   it('records the verdict of a key row test', () => {
-    clearKeyVerdicts();
     recordKeyVerdict({ id: 'anthropic-key', state: 'key_failed', found: true });
-    expect(keyVerdict('anthropic-key')).toBe('failed');
     expect(showSavedSecurely('ai_key', 'anthropic-key')).toBe(false);
     recordKeyVerdict({ id: 'anthropic-key', state: 'works', found: true });
     expect(showSavedSecurely('ai_key', 'anthropic-key')).toBe(true);
   });
   it('other secret kinds and untested keys still say saved', () => {
-    clearKeyVerdicts();
     expect(showSavedSecurely('ai_key', 'openai-key')).toBe(true);
     recordKeyVerdict({ id: 'openai-key', state: 'key_failed', found: true });
     expect(showSavedSecurely('login', 'openai-key')).toBe(true);
     recordKeyVerdict({ id: 'claude-cli', state: 'key_failed', found: true });
-    expect(keyVerdict('claude-cli')).toBeUndefined();
+    expect(showSavedSecurely('ai_key', 'claude-cli')).toBe(true);
+    recordKeyVerdict({ id: 'openai-key', state: 'testing', found: true });
+    expect(showSavedSecurely('ai_key', 'openai-key')).toBe(false);
   });
 });
 
 describe('collapsed finder summary', () => {
   it('names the card when no AI was chosen, never the live lead line', () => {
-    expect(collapsedSummaryKey(undefined)).toBe('setup.ai_finder.label');
-    expect(collapsedSummaryKey('claude-cli')).toBe('setup.ai_finder.chosen');
+    expect(collapsedSummary(undefined)).toBe(t('setup.ai_finder.label'));
+    expect(collapsedSummary(undefined)).not.toBe(t('setup.ai_finder.lead'));
+    expect(collapsedSummary('claude-cli')).toContain('Claude');
   });
 });

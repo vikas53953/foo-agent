@@ -2,47 +2,30 @@
 // "didn't work" with [ Replace key ]) and 05-2 §5.8.3 (Secret box saved state). The finder records each key row's last test
 // here so the Secret box under it never says "Saved securely" for a key that failed (PC gate G5-wrong-key#8).
 import { useSyncExternalStore } from 'react';
-import { isKeyProvider } from '../../../shared/aiNames';
 import type { SecretCardKind } from '../../../shared/types';
 import type { FinderRow } from './aiFinderModel';
 
-export type KeyVerdict = 'ok' | 'failed';
-
-const verdicts = new Map<string, KeyVerdict>();
+/** Key rows (`*-key`) whose last test failed. */
+const failed = new Set<string>();
 const listeners = new Set<() => void>();
-let version = 0;
 
-const emit = () => {
-  version++;
-  for (const l of listeners) l();
-};
-
-/** Called with every finder row change; only key rows that finished a test leave a verdict. */
+/** Called with every finder row change; a key row that finished a test sets or clears its failed mark. */
 export function recordKeyVerdict(row: FinderRow): void {
-  if (!isKeyProvider(row.id)) return;
-  const next: KeyVerdict | undefined = row.state === 'key_failed' ? 'failed' : row.state === 'works' ? 'ok' : undefined;
-  if (next === undefined || verdicts.get(row.id) === next) return;
-  verdicts.set(row.id, next);
-  emit();
-}
-
-export const keyVerdict = (providerId: string): KeyVerdict | undefined => verdicts.get(providerId);
-
-export function clearKeyVerdicts(): void {
-  verdicts.clear();
-  emit();
+  if (!row.id.endsWith('-key') || (row.state !== 'works' && row.state !== 'key_failed')) return;
+  if (failed.has(row.id) === (row.state === 'key_failed')) return;
+  if (row.state === 'key_failed') failed.add(row.id);
+  else failed.delete(row.id);
+  for (const l of listeners) l();
 }
 
 /** The "✓ Saved securely" line shows unless this is an AI key whose last test failed. */
-export const showSavedSecurely = (kind: SecretCardKind, vaultName: string | undefined): boolean =>
-  !(kind === 'ai_key' && vaultName !== undefined && keyVerdict(vaultName) === 'failed');
+export const showSavedSecurely = (kind: SecretCardKind, vaultName = ''): boolean => kind !== 'ai_key' || !failed.has(vaultName);
 
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
 
-/** Re-renders the caller when any key verdict changes. */
-export function useKeyVerdicts(): number {
-  return useSyncExternalStore(subscribe, () => version);
-}
+/** As `showSavedSecurely`, re-rendering the Secret box when the finder's test of its key ends. */
+export const useShowSavedSecurely = (kind: SecretCardKind, vaultName?: string): boolean =>
+  useSyncExternalStore(subscribe, () => showSavedSecurely(kind, vaultName));

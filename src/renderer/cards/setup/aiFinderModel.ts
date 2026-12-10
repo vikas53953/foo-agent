@@ -235,5 +235,5 @@ export function dropMissingKeys(rows: readonly FinderRow[], detect: readonly Det
 export const rowSpins = (r: FinderRow): boolean => (r.state === 'looking' || r.state === 'testing') && rowAction(r) === null;
 
 /** The collapsed card's line: "✓ Using {AI} (your AI)" after a choice, else the card's name (not the live lead line). */
-export const collapsedSummaryKey = (using: ProviderId | undefined): 'setup.ai_finder.chosen' | 'setup.ai_finder.label' =>
-  using ? 'setup.ai_finder.chosen' : 'setup.ai_finder.label';
+export const collapsedSummary = (using: ProviderId | undefined): string =>
+  using ? t('setup.ai_finder.chosen', { AI: AI_NAME[using] }) : t('setup.ai_finder.label');

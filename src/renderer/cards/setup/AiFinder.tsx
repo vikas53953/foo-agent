@@ -56,7 +56,7 @@ import {
   isCliRow,
   dropMissingKeys,
   rowSpins,
-  collapsedSummaryKey,
+  collapsedSummary,
   type FinderRow,
   type RowAction,
   type RowId,
@@ -117,11 +117,11 @@ export function AiFinder({ card, time }: { card: CardRow; time: CardTime }) {
       <div className={styles.summary}>
         {using ? (
           <span className={styles.summaryText}>
-            <Icon name="Checkmark" size={16} className={styles.summaryIcon} />
-            <span>{t(collapsedSummaryKey(using), { AI: AI_NAME[using] })}</span>
+            <Icon name="Checkmark" size={16} />
+            <span>{collapsedSummary(using)}</span>
           </span>
         ) : (
-          <span className={styles.summaryText}>{t(collapsedSummaryKey(using))}</span>
+          <span className={styles.summaryText}>{collapsedSummary(using)}</span>
         )}
         <span className={styles.spacer} />
         <CardTimeLabel {...time} />

@@ -242,7 +242,7 @@
   gap: var(--s1);
   min-width: 0;
 }
-.summaryIcon {
+.summaryText > svg {
   flex: none;
   color: var(--ok);
 }
