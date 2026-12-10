@@ -5,7 +5,9 @@
  * +0.08em, --fg-3; 24 above, 8 below), rows 56 inside the screens/shared Row group, Secondary
  * 32px controls, Link (--accent), Menu button (value + ChevronDown 16), 06-2 §6.1 status line --t-small with icon 16.
  * 02 §F7.1 / AT-326 (P1 T3): the selected fill is one pill under the nav that slides to the chosen item (soft spring; at
- * once at Basic and Off). Items are 40 tall with a 4px gap, so item n sits at (n − 1) × (40 + 4). */
+ * once at Basic and Off). Items are 40 tall with a 4px gap, so item n sits at (n − 1) × (40 + 4).
+ * Sprint 2 (CR-0074, Grok boards F06–F13): the nav and pages sit in one dark rounded panel over the dimmed app; the nav has
+ * no rule, the selected item is a rounded pill; menu buttons are right-aligned small pills. */
 .page {
   display: flex;
   flex: 1;
@@ -17,7 +19,16 @@
 .body {
   display: flex;
   flex: 1;
+  align-self: center;
+  width: calc(100% - 2 * var(--s5));
+  max-width: calc(var(--settings-nav-w) + var(--column-max));
   min-height: 0;
+  margin: 0 var(--s5) var(--s5);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-sidebar);
+  box-shadow: var(--shadow-28);
 }
 .nav {
   display: flex;
@@ -28,7 +39,7 @@
   padding: var(--s2);
   overflow-y: auto;
   border-right: 1px solid var(--line);
-  background: var(--bg-app);
+  background: var(--bg-sidebar);
   position: relative;
   --nav-i: 0;
 }
@@ -39,8 +50,8 @@
   left: var(--s2);
   right: var(--s2);
   height: var(--btn-h);
-  border-radius: var(--r-sm);
-  background: var(--bg-selected);
+  border-radius: var(--r-md);
+  background: var(--bg-hover);
   transform: translateY(calc(var(--nav-i) * (var(--btn-h) + var(--s0))));
   transition: transform calc(var(--m-spring) * var(--motion-move)) var(--ease-spring-soft);
 }
@@ -88,7 +99,7 @@
   min-height: var(--btn-h);
   padding: 0 var(--s2);
   border: none;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: none;
   color: var(--fg-1);
   font: var(--t-body);
@@ -124,11 +135,9 @@
   color: var(--fg-1);
 }
 .sectionLabel {
-  margin: var(--s5) 0 var(--s1);
-  font: var(--t-caption-strong);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-3);
+  margin: var(--s5) 0 var(--s1) var(--s1);
+  font: var(--t-small);
+  color: var(--fg-2);
 }
 .row {
   display: flex;
@@ -196,12 +205,13 @@ button.row:hover {
   align-items: center;
   gap: var(--s0);
   height: var(--btn-h-sm);
+  margin-inline-start: auto;
   padding: 0 var(--s2);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-full);
-  background: var(--bg-raised);
+  background: var(--bg-sidebar);
   color: var(--fg-1);
-  font: var(--t-body);
+  font: var(--t-small);
 }
 .menuButton:hover {
   background: var(--bg-hover);
