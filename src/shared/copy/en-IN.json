@@ -24,6 +24,7 @@
   "sidebar.new_helper.tooltip": "New helper (Ctrl+N)",
   "sidebar.new_helper.tooltip.disabled": "Finish setting up first",
   "sidebar.more.label": "More options",
+  "sidebar.bots.label": "foo and your helpers",
   "sidebar.menu.new_helper": "New helper",
   "sidebar.menu.new_group": "New group",
   "sidebar.menu.memory": "Memory",

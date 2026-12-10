@@ -17,6 +17,9 @@ export const TID = {
   sidebarResize: 'sidebar-resize',
   sidebarNewHelper: 'sidebar-new-helper',
   sidebarMore: 'sidebar-more',
+  // CR-0074 (Grok F01): the bot tiles row above the groups.
+  sidebarBots: 'sidebar-bots',
+  sidebarBotTile: 'sidebar-bot-tile',
   sidebarMenuNewHelper: 'sidebar-menu-new-helper',
   sidebarMenuNewGroup: 'sidebar-menu-new-group',
   sidebarMenuMemory: 'sidebar-menu-memory',

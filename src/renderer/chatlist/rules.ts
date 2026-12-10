@@ -113,3 +113,9 @@ export function visibleChats(rows: ChatRow[], filter: ChatFilter, query: string,
 export function unreadText(n: number, overflow: string): string {
   return n > 99 ? overflow : String(n);
 }
+
+/** CR-0074 (Grok F01) bot tiles: the foo chat first, then each helper chat in list order; private and archived left out. */
+export function botTileRows(order: readonly string[], byId: Readonly<Record<string, ChatRow>>): ChatRow[] {
+  const rows = order.map((id) => byId[id]).filter((r): r is ChatRow => !!r && !r.archived);
+  return [...rows.filter(isFooChat), ...rows.filter((r) => r.kind === 'helper')];
+}
