@@ -14,3 +14,10 @@ One line per board or note: what the user sees, the board, and the check.
 | S8  | Narrow windows keep the same look (XS back button, one pane)                                                                 | F31-F33                                              | existing layout tests                                                            |
 
 Not covered this sprint (time): bot tiles row, Share pill, Activity/Library tabs, search palette and account menu restyle (F03-F05, F15).
+
+## Wave 2
+
+- F01 / FS light: the header pill shows as a grey capsule on the light header (`--bg-sunken`; dark keeps `--bg-raised`). Check: look (foo-verify light theme).
+- PC note G4-settings#2: with Mica on, dark theme sidebar and title bar stay solid near-black; light keeps the 82 % tint. Check: look on the PC; AT-319 still green.
+- F01 bot tiles: a row of tiles above the groups, foo first then each helper; the open chat's tile on the selected fill; click opens that chat. Check: `test/unit/s2-bot-tiles.test.ts` (order and filter), look.
+- F01 Activity / Library tabs: not built; the panel has stacked sections, no two views to switch between (needs a CR).
