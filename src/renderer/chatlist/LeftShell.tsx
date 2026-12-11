@@ -6,6 +6,7 @@ import { t } from '../../shared/copy/t';
 import { TID } from '../../shared/testids';
 import { useStore } from '../store/index';
 import { selectFeatureOn } from '../store/live';
+import { BotTiles } from './BotTiles';
 import { ChatList } from './ChatList';
 import { ChatListHeader } from './ChatListHeader';
 import { ChatSearch } from './ChatSearch';
@@ -42,6 +43,7 @@ export function LeftShell() {
       <div className={styles.status} role="status" data-testid={TID.chatlistStatus} data-state={status ? 'shown' : 'empty'}>
         {status}
       </div>
+      <BotTiles />
       <ChatSearch />
       {jobsOn && <FilterChips />}
       <ChatList />

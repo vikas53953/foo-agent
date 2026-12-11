@@ -19,6 +19,7 @@ import { cx } from '../../ui/cx';
 import { CardButton } from '../CardButton';
 import { CardFrame, CardTimeLabel, type CardTime } from '../CardFrame';
 import styles from './FirstRunCards.module.css';
+export { AiFinder } from './AiFinder';
 
 const NAME_MAX = 20;
 const COUNTER_FROM = 16;

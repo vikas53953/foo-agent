@@ -1,13 +1,15 @@
 /* Spec: 02-3 §F28.4 as amended by X-179 (optional Mica: the left shell and title bar fill with `--bg-sidebar-surface`,
    `--bg-sidebar` at 82 %, so the Windows 11 wallpaper tints them; the chat column and right shell stay solid; solid in high
-   contrast), CR-0021 pick 21. Main sets `<html data-mica>` only while the window really draws Mica (settings/appearance.ts). */
-html[data-mica] {
+   contrast), CR-0021 pick 21. Main sets `<html data-mica>` only while the window really draws Mica (settings/appearance.ts).
+   CR-0074 (Grok F01): dark theme stays solid near-black; the 82 % mix let the wallpaper through as mid-grey (PC note
+   G4-settings#2), so the tint applies to the light theme only. */
+html[data-mica]:not([data-theme='dark']) {
   --bg-sidebar-surface: color-mix(in srgb, var(--bg-sidebar) 82%, transparent);
 }
 /* The page itself must let the material through; the chat column (MainShell, .main) and the right shell keep their fill. */
-html[data-mica],
-html[data-mica] body,
-html[data-mica] #root > [data-bp] {
+html[data-mica]:not([data-theme='dark']),
+html[data-mica]:not([data-theme='dark']) body,
+html[data-mica]:not([data-theme='dark']) #root > [data-bp] {
   background: transparent;
 }
 @media (forced-colors: active) {

@@ -6,8 +6,11 @@
   gap: var(--s0);
   min-height: calc(var(--field-h) + 2 * var(--s1));
   padding: var(--s1) var(--s3);
-  background: var(--bg-app);
-  border-bottom: 1px solid var(--line);
+  /* CR-0074 (Grok F04): find strip reads as a soft rounded panel, no hard rule. */
+  background: var(--bg-raised);
+  border-bottom: 0;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-4);
 }
 .field {
   flex: 1;

@@ -5,7 +5,7 @@
 // viewport shrinking (suggestion chips or a taller composer below it) is a change too: a list at the bottom stays there.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { VRow } from './rows';
-import { anchorAfterPrepend, atBottom, onRowsAdded, type ScrollMetrics } from './stickToBottom';
+import { anchorAfterPrepend, atBottom, onRowsAdded, stickAfterJump, stillAtBottom, type ScrollMetrics } from './stickToBottom';
 
 export interface StickTarget {
   scrollToEnd: () => void;
@@ -19,31 +19,35 @@ const contentKeys = (rows: VRow[]) => rows.filter((r) => r.kind === 'message');
 export function useStickToBottom(scrollRef: RefObject<HTMLElement | null>, rows: VRow[], target: StickTarget) {
   const wasAtBottom = useRef(true);
   const [newCount, setNewCount] = useState(0);
-  const lastTop = useRef(0);
   const prev = useRef<{ first?: string; last?: string; total: number; lead: string }>({ total: 0, lead: '' });
 
   /**
    * `m`: the scroller's metrics as the list already knows them (no layout read per scroll event, PERF-04). `byUser`: the
-   * user scrolled (wheel, keys, pointer, touch) just now. A list at the bottom stays there through a scroll it made itself
-   * while rows were still being measured (the total changed and the follow is queued, or the follow is still settling),
-   * and through any scroll it made that did not move the view up (its own follow landing short a frame before rows grew,
-   * PC gate run 5): only the user, or a move up such as a jump, leaves the bottom then. A move up of its own is read again from the
-   * scroller (rare, so the layout read is cheap): when the chips row above the composer goes, the list grows and the
-   * browser pulls scrollTop down while `m` still holds the old height, so the list looked above the end when it was at it
-   * and the next reply was not followed (PC gate B1 joke reply).
+   * user scrolled (wheel, keys, pointer, touch) just now. Only the user leaves the bottom (`stillAtBottom`); a jump the
+   * list makes away from the end (find, quote, reveal) calls `leaveBottom` first.
    */
-  const onScroll = useCallback(
-    (m: ScrollMetrics, byUser: boolean) => {
-      const bottom = atBottom(m);
-      const up = m.scrollTop < lastTop.current && !target.isFollowing() && target.getTotalSize() === prev.current.total;
-      lastTop.current = m.scrollTop;
-      if (bottom) {
+  const onScroll = useCallback((m: ScrollMetrics, byUser: boolean) => {
+    const bottom = atBottom(m);
+    wasAtBottom.current = stillAtBottom({ was: wasAtBottom.current, bottom, byUser });
+    if (bottom) setNewCount(0);
+  }, []);
+
+  /**
+   * The list jumps to a row on purpose (find match, quote, Show): stop following while the jump runs, so its own scroll events
+   * do not keep the follow, then re-read the bottom from the scroller once it has landed. A row already in view at the end
+   * fires no scroll event, and the list would otherwise sit at the bottom without following the next reply.
+   */
+  const leaveBottom = useCallback(() => {
+    wasAtBottom.current = false;
+    requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (!el || wasAtBottom.current) return;
+      if (stickAfterJump({ scrollHeight: el.scrollHeight, scrollTop: el.scrollTop, clientHeight: el.clientHeight })) {
         wasAtBottom.current = true;
         setNewCount(0);
-      } else if (byUser || (up && !atBottom(scrollRef.current!))) wasAtBottom.current = false;
-    },
-    [target, scrollRef],
-  );
+      }
+    });
+  }, [scrollRef]);
 
   useLayoutEffect(() => {
     const el = scrollRef.current;
@@ -102,5 +106,5 @@ export function useStickToBottom(scrollRef: RefObject<HTMLElement | null>, rows:
   );
 
   const resetCount = useCallback(() => setNewCount(0), []);
-  return { onScroll, onSizeChange, newCount, resetCount, wasAtBottom };
+  return { onScroll, onSizeChange, newCount, resetCount, wasAtBottom, leaveBottom };
 }

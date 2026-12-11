@@ -65,7 +65,7 @@
       "do": "wait",
       "ms": 800,
       "shot": "settings-account",
-      "expect": "Using: Anthropic key · works · Test now · Change; the key is never shown",
+      "expect": "Using: Anthropic key or Claude (your AI) · works · Test now · Change; a key is never shown",
       "ref": "UX-24-02"
     },
     {

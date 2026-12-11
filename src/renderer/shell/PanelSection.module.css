@@ -5,8 +5,8 @@
 .section {
   display: grid;
   gap: var(--s1);
-  padding: var(--s3);
-  border-bottom: 1px solid var(--line);
+  padding: var(--s2) var(--s3);
+  border-bottom: 0; /* CR-0074 (Grok F01): sections are spaced, not ruled */
   animation: section-in var(--m-slow) var(--ease-spring-soft) backwards;
 }
 .section:nth-child(2) {
@@ -36,10 +36,16 @@
   justify-content: space-between;
   min-height: var(--s5);
   margin: 0;
-  font: var(--t-caption-strong);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-3);
+  font: var(--t-small);
+  color: var(--fg-2);
+}
+/* CR-0074 (Grok F01 "Upcoming", "Browser", "Money"): a section's body sits on a raised rounded card. */
+.section > ul,
+.section > ol,
+.section > div {
+  padding: var(--s1) var(--s2);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
 }
 .labelLink {
   padding: 0;

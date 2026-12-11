@@ -227,3 +227,23 @@ export function upsertRow(rows: readonly FinderRow[], row: FinderRow): FinderRow
 export function dropMissingKeys(rows: readonly FinderRow[], detect: readonly DetectRow[]): FinderRow[] {
   return rows.filter((r) => !isKeyProvider(r.id) || detect.some((d) => d.providerId === r.id && d.found));
 }
+
+/**
+ * Whether the row shows the Looking/Testing spinner. A row that offers its button ("Your own key", a key found only in the
+ * environment) is waiting for the user, not testing, so it never spins (PC gate G1-first-run#4).
+ */
+export const rowSpins = (r: FinderRow): boolean => (r.state === 'looking' || r.state === 'testing') && rowAction(r) === null;
+
+/** The collapsed card's line: "✓ Using {AI} (your AI)" after a choice, else the card's name (not the live lead line). */
+export const collapsedSummary = (using: ProviderId | undefined): string =>
+  using ? t('setup.ai_finder.chosen', { AI: AI_NAME[using] }) : t('setup.ai_finder.label');
+
+/**
+ * G4-settings#18: a finder card that leaves the screen and comes back (the message list re-renders) is mounted again; it keeps
+ * its rows and does not start a second scan while they are all settled.
+ */
+const finderRowMemory = new Map<string, FinderRow[]>();
+export const rememberFinderRows = (cardId: string, rows: FinderRow[]): void => void finderRowMemory.set(cardId, rows);
+export const recalledFinderRows = (cardId: string): FinderRow[] | undefined => finderRowMemory.get(cardId);
+export const needsScan = (rows: FinderRow[] | undefined): boolean =>
+  !rows || rows.some((r) => r.state === 'looking' || r.state === 'testing');

@@ -2,7 +2,7 @@
 .strip {
   height: env(titlebar-area-height, var(--titlebar-h));
   background: var(--bg-sidebar-surface);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent; /* CR-0074 (Grok F01): no line under the strip */
   app-region: drag;
   -webkit-app-region: drag;
 }

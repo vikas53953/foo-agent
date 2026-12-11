@@ -58,6 +58,18 @@ export function chipCounts(rows: ChatRow[], now: number): ChipCounts {
   return { needs_you: needs, working };
 }
 
+/** CR-0074 (Grok board F01): every group row shows its count at the right, so all four filters are counted. */
+export function groupCounts(rows: ChatRow[], now: number): Record<ChatFilter, number> {
+  const n: Record<ChatFilter, number> = { all: 0, needs_you: 0, working: 0, done: 0 };
+  for (const r of rows) {
+    n.all++;
+    if (inFilter(r, 'needs_you', now)) n.needs_you++;
+    if (inFilter(r, 'working', now)) n.working++;
+    if (inFilter(r, 'done', now)) n.done++;
+  }
+  return n;
+}
+
 /** X-153: a helper chat folds to one line when nothing is going on in it and its last job ended DONE over 24 h ago. */
 export function isFolded(row: ChatRow, now: number, markedUnread = false): boolean {
   return (
@@ -112,4 +124,10 @@ export function visibleChats(rows: ChatRow[], filter: ChatFilter, query: string,
 /** "99+" above 99 (§3.4.5 unread badge). */
 export function unreadText(n: number, overflow: string): string {
   return n > 99 ? overflow : String(n);
+}
+
+/** CR-0074 (Grok F01) bot tiles: the foo chat first, then each helper chat in list order; private and archived left out. */
+export function botTileRows(order: readonly string[], byId: Readonly<Record<string, ChatRow>>): ChatRow[] {
+  const rows = order.map((id) => byId[id]).filter((r): r is ChatRow => !!r && !r.archived);
+  return [...rows.filter(isFooChat), ...rows.filter((r) => r.kind === 'helper')];
 }

@@ -60,49 +60,49 @@ Text pairs pass WCAG AA (4.5:1) and icons and control edges pass 3:1; the comput
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--bg-app` | `#FFFFFF` | `#0D0D11` | main shell (conversation) background, right shell |
-| `--bg-sidebar` | `#F5F5F8` | `#131318` | left shell background, title bar background |
-| `--bg-raised` | `#FFFFFF` | `#1B1B22` | cards, menus, dialogs, toasts, composer field |
-| `--bg-sunken` | `#F0F0F4` | `#16161C` | search field, input fields inside cards, code blocks, chips. Equals `--bubble-foo` in light mode, so inside foo's bubble use `--bg-raised` + 1px `--line` instead |
-| `--bg-hover` | `#EBEBF0` | `#22222A` | hover on rows, icon buttons, menu items |
-| `--bg-pressed` | `#E2E2E9` | `#2A2A33` | pressed state |
-| `--bg-selected` | `#FFFFFF` | `#1F1F27` | selected chat row (plus 3px accent bar, see 03-shell) |
-| `--line` | `#E8E8EE` | `#26262E` | dividers, card borders, header bottom border |
-| `--line-strong` | `#D4D4DD` | `#34343E` | secondary button borders, focused-card border base (not field edges) [X-25] |
-| `--line-input` | `#85858F` | `#70707C` | edge of text fields, checkboxes, radios and toggle-off tracks (≥ 3.2:1 on app, sunken and sidebar; WCAG 1.4.11) [X-25] |
-| `--scrim` | `rgba(11,11,16,.32)` | `rgba(0,0,0,.56)` | behind dialogs and the live window |
+| `--bg-app` | `#FCFCFC` | `#121212` | main shell (conversation) background, right shell |
+| `--bg-sidebar` | `#F5F5F5` | `#0E0E0E` | left shell background, title bar background |
+| `--bg-raised` | `#FFFFFF` | `#1F1F1F` | cards, menus, dialogs, toasts, composer field |
+| `--bg-sunken` | `#F2F2F2` | `#262626` | search field, input fields inside cards, code blocks, chips. Equals `--bubble-foo` in light mode, so inside foo's bubble use `--bg-raised` + 1px `--line` instead |
+| `--bg-hover` | `#EBEBEB` | `#232323` | hover on rows, icon buttons, menu items |
+| `--bg-pressed` | `#E3E3E3` | `#2B2B2B` | pressed state |
+| `--bg-selected` | `#E4E4E4` | `#202020` | selected chat row (plus 3px accent bar, see 03-shell) |
+| `--line` | `#E3E3E3` | `#262626` | dividers, card borders, header bottom border |
+| `--line-strong` | `#D4D4D4` | `#333333` | secondary button borders, focused-card border base (not field edges) [X-25] |
+| `--line-input` | `#8A8A8A` | `#6E6E6E` | edge of text fields, checkboxes, radios and toggle-off tracks (≥ 3.2:1 on app, sunken and sidebar; WCAG 1.4.11) [X-25] |
+| `--scrim` | `rgba(0,0,0,.32)` | `rgba(0,0,0,.6)` | behind dialogs and the live window |
 
 ### Text
 
 | Token | Light | Dark | Contrast | Used for |
 |---|---|---|---|---|
-| `--fg-1` | `#0B0B10` | `#F1F1F5` | 19.6 / 17.2 | primary text |
-| `--fg-2` | `#5A5A66` | `#B0B0BC` | 6.0 on `--bg-sunken` / 8.0 on raised | secondary text, previews, subtitles |
-| `--fg-3` | `#696975` | `#8E8E9A` | 5.41 on white, 4.98 on sidebar, 4.76 on sunken, 4.56 on hover / 6.0 [X-24] | timestamps, placeholders, hints |
-| `--fg-disabled` | `#A3A3AE` | `#5C5C68` | (disabled, exempt) | disabled labels |
+| `--fg-1` | `#0B0B10` | `#F5F5F5` | 19.6 / 17.2 | primary text |
+| `--fg-2` | `#5D5D5D` | `#B0B0B0` | 6.0 on `--bg-sunken` / 8.0 on raised | secondary text, previews, subtitles |
+| `--fg-3` | `#6B6B6B` | `#8A8A8A` | 5.41 on white, 4.98 on sidebar, 4.76 on sunken, 4.56 on hover / 6.0 [X-24] | timestamps, placeholders, hints |
+| `--fg-disabled` | `#A3A3A3` | `#5C5C5C` | (disabled, exempt) | disabled labels |
 
 ### Accent
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--accent` | `#2B3FD6` | `#8C9BFF` | primary buttons, links, selected bar, unread badge, focus-adjacent highlights, send button |
-| `--accent-hover` | `#2334B8` | `#A3AFFF` | |
-| `--accent-pressed` | `#1C2A96` | `#7484F5` | |
-| `--accent-soft` | `#E6E9FF` | `#1F2452` | selected chips, recommended option fill, "Working" pill bg |
-| `--on-accent` | `#FFFFFF` | `#0D0D11` | text/icons on `--accent` (7.5 / 7.6) |
+| `--accent` | `#0D7EF8` | `#1084FF` | primary buttons, links, selected bar, unread badge, focus-adjacent highlights, send button |
+| `--accent-hover` | `#0A6FDB` | `#3B9AFF` | |
+| `--accent-pressed` | `#0860BF` | `#0A6FD6` | |
+| `--accent-soft` | `#E3F0FF` | `#10294A` | selected chips, recommended option fill, "Working" pill bg |
+| `--on-accent` | `#FFFFFF` | `#FFFFFF` | text/icons on `--accent` (7.5 / 7.6) |
 
 ### Messages
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--bubble-me` | `#0B0B10` | `#2C359A` | the user's own bubble (BP1; dark = deep indigo, X-145, CR-0024 F6: a step darker than `--accent` so the user's words stop shouting; buttons keep `--accent`) |
+| `--bubble-me` | `#222222` | `#3B3B3B` | the user's own bubble (BP1; dark = deep indigo, X-145, CR-0024 F6: a step darker than `--accent` so the user's words stop shouting; buttons keep `--accent`) |
 | `--on-bubble-me` | `#FFFFFF` | `#FFFFFF` | text in the user's bubble (dark 7.54:1, X-145) |
-| `--on-bubble-me-2` | `#B5BDC9` | `#C9D0FF` | time + ticks inside the user's bubble (10.4:1 / 5.01:1; X-145) |
-| `--bubble-foo` | `#F0F0F4` | `#202028` | foo's and helpers' bubbles (BP1) |
-| `--on-bubble-foo` | `#0B0B10` | `#F1F1F5` | text in foo's bubble |
-| `--tick-read` | `#2B3FD6` | `#8C9BFF` | "read by foo" double tick on light surfaces |
-| `--tick-read-on-me` | `#8C9BFF` | `#FFFFFF` | read ticks inside the user's bubble (3:1+; X-145) |
-| `--on-bubble-me-soft` | `#26262C` | `#232B7E` | quote, file-chip and link-preview fill inside the user's bubble |
+| `--on-bubble-me-2` | `#B3B3B3` | `#C4C4C4` | time + ticks inside the user's bubble (10.4:1 / 5.01:1; X-145) |
+| `--bubble-foo` | `#F1F1F1` | `#1F1F1F` | foo's and helpers' bubbles (BP1) |
+| `--on-bubble-foo` | `#0D0D0D` | `#F5F5F5` | text in foo's bubble |
+| `--tick-read` | `#0D7EF8` | `#1084FF` | "read by foo" double tick on light surfaces |
+| `--tick-read-on-me` | `#8CC2FF` | `#FFFFFF` | read ticks inside the user's bubble (3:1+; X-145) |
+| `--on-bubble-me-soft` | `#3A3A3A` | `#4A4A4A` | quote, file-chip and link-preview fill inside the user's bubble |
 | `--media-scrim` | `linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0)) 32px` | same | under time/ticks over photos |
 | `--on-media` | `#FFFFFF` | `#FFFFFF` | time, ticks, "+n" over photos |
 
@@ -111,7 +111,7 @@ Text pairs pass WCAG AA (4.5:1) and icons and control edges pass 3:1; the comput
 | Token | Light | Dark | Meaning |
 |---|---|---|---|
 | `--ok` / `--ok-soft` | `#137044` / `#E3F5EA` | `#4ADE80` / `#12301F` | done, proof, connected |
-| `--warn` / `--warn-soft` | `#A04807` / `#FDF0DD` | `#F5B041` / `#3A2A10` | needs you, waiting, pending approval, "not checked live" |
+| `--warn` / `--warn-soft` | `#B35C00` / `#FFF1E0` | `#E8922D` / `#33240F` | needs you, waiting, pending approval, "not checked live" |
 | `--bad` / `--bad-soft` | `#B03224` / `#FDE8E5` | `#FF7B6B` / `#3A1714` | failed, declined, error, destructive buttons |
 | `--info` / `--info-soft` | = `--accent` / `--accent-soft` | | working, in progress |
 | `--live` | = `--bad` (`#B03224`) | = `--bad` (`#FF7B6B`) | the "● LIVE" dot and word only (an alias, so `--bad` keeps meaning "failed"); 6.3:1 on `--bg-app` light, 7.7:1 dark `[requested by 06 §0.11, 05 §5.26]` |
@@ -123,10 +123,10 @@ Ratios computed for this file (WCAG 2.x relative luminance).
 | Token | Light | Dark | Used for | Contrast |
 |---|---|---|---|---|
 | `--on-bad` | `#FFFFFF` | `#0D0D11` | text/icons on a `--bad` fill (destructive buttons) | 6.31 / 7.66 |
-| `--on-warn` | `#FFFFFF` | `#0D0D11` | text/icons on a `--warn` fill ("You're in control" bar) | 6.13 / 10.32 |
+| `--on-warn` | `#FFFFFF` | `#0D0D0D` | text/icons on a `--warn` fill ("You're in control" bar) | 6.13 / 10.32 |
 | `--on-helper` | `#FFFFFF` | `#FFFFFF` | letter/glyph on helper-colour avatars (and the user's `--h-slate` avatar) | 4.96 (`--h-green`, lowest) … 7.56 (`--h-slate`) |
 | `--scrim-media` | `rgba(0,0,0,.88)` | `rgba(0,0,0,.88)` | attachment viewer background (photos need a near-black surround in both themes) | — |
-| `--qr-bg` / `--qr-fg` | `#FFFFFF` / `#0B0B10` | `#FFFFFF` / `#0B0B10` | WhatsApp link QR code (phones cannot scan light-on-dark QR codes reliably) | 19.63 |
+| `--qr-bg` / `--qr-fg` | `#FFFFFF` / `#0D0D0D` | `#FFFFFF` / `#0D0D0D` | WhatsApp link QR code (phones cannot scan light-on-dark QR codes reliably) | 19.63 |
 
 `[requested by 06 §0.11 and 05 §5.26; added by the editor 2026-10-16]`
 

@@ -22,7 +22,10 @@
 }
 .box:focus-within {
   margin-inline: calc(var(--s3) - var(--s0) * var(--motion-move));
-  border-color: var(--accent);
+  /* CR-0074 (Grok F03): search field is a calm raised pill; focus lifts the fill, no accent ring. */
+  border-color: var(--line);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-4);
 }
 .box:has(.input:focus-visible) {
   outline: var(--focus-outer-w) solid var(--focus-outer);

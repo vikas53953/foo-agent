@@ -1,11 +1,12 @@
-/* Spec: 06 §0.4 Row group (1px --line, --r-lg, --bg-app; 1px --line divider inset 16px left). */
+/* Spec: 06 §0.4 Row group (1px --line, --r-lg, --bg-app; 1px --line divider inset 16px left). Sprint 2 (CR-0074, Grok F06):
+ * the group is a raised rounded block with no outline, rows divided by space, not rules. */
 .group {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: none;
   border-radius: var(--r-lg);
-  background: var(--bg-app);
+  background: var(--bg-raised);
   list-style: none;
 }
 .group > li {
@@ -16,6 +17,6 @@
   top: 0;
   right: 0;
   left: var(--s3);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid transparent;
   content: '';
 }

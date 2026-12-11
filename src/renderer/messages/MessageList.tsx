@@ -34,7 +34,7 @@ import { DateSeparator, StickyDate } from './DateSeparator';
 import { JumpToLatest } from './JumpToLatest';
 import { LoadOlder, StartOfChat } from './LoadOlder';
 import styles from './MessageList.module.css';
-import { REVEAL_EVENT, takeReveal } from './reveal';
+import { LATEST_EVENT, REVEAL_EVENT, takeReveal } from './reveal';
 import { MessageView, WaBubble, messageAccessibleName, runRowCommand, senderOf, type RowCtx } from './Bubble';
 import { AskPill } from './AskPill'; // R1 T6
 import { MessageDialogs } from './MessageDialogs';
@@ -45,7 +45,16 @@ import { MirrorDraftLine, RetentionLine, StatusLine, ThinkingRow } from './Marke
 import { useMirrorDrafts } from './mirrorDrafts'; // M8 T7
 import { buildRows, buildWaRows, estimateRow, firstUnreadId, type VRow } from './rows';
 import { layoutRows, type RowLayout } from './runs';
-import { followStreaming, MARK_READ_AFTER_MS, nearTop, rowVisible, showJump, unreadOpenTop, type ScrollMetrics } from './stickToBottom';
+import {
+  findJumpKey,
+  followStreaming,
+  MARK_READ_AFTER_MS,
+  nearTop,
+  rowVisible,
+  showJump,
+  unreadOpenTop,
+  type ScrollMetrics,
+} from './stickToBottom';
 import { Marked } from './Marked';
 import { parseBlocks, plainText } from './markdownParse';
 import { UnreadDivider } from './UnreadDivider';
@@ -315,6 +324,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
     [rows.length, v],
   );
   const stick = useStickToBottom(scrollRef, rows, target);
+  const { leaveBottom } = stick;
   sticking.current = () => stick.wasAtBottom.current;
   // M8 T7 (04 §1.6: the user's send always jumps to the end): a mirror's Send adds its marker there.
   const marks = useRef(mirrorDrafts.length);
@@ -625,18 +635,28 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
   };
 
   // Find: centre the current match (§3.6.3).
+  // Only a new current match jumps: rows changing under the same match (streaming) must not re-centre it or stop the follow.
   const current = find.index >= 0 ? find.matches[find.index] : undefined;
+  const findKey = findJumpKey(current, find.index);
+  const jumpedFind = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!current) return;
+    if (!current || findKey === jumpedFind.current) return;
     const i = rows.findIndex((r) => r.kind === 'message' && r.message.id === current.messageId);
-    if (i >= 0) v.scrollToIndex(i, { align: 'center' });
-  }, [current, rows, v]);
+    if (i < 0) return;
+    jumpedFind.current = findKey;
+    leaveBottom();
+    v.scrollToIndex(i, { align: 'center' });
+  }, [current, findKey, rows, v, leaveBottom]);
+  useEffect(() => {
+    if (!findKey) jumpedFind.current = undefined;
+  }, [findKey]);
 
   // §6.4: a quote click scrolls to the original and highlights its row for 1600 ms.
   const highlightTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   jumpRef.current = (messageId: string) => {
     const i = rows.findIndex((r) => r.kind === 'message' && r.message.id === messageId);
     if (i < 0) return;
+    leaveBottom();
     v.scrollToIndex(i, { align: 'center' });
     setHighlight(messageId);
     clearTimeout(highlightTimer.current);
@@ -655,6 +675,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
         // 04-2 §23.4 (builder B): the pending strip's Show centres the card and focuses its row (the card group).
         const at = rows.findIndex((r) => r.kind === 'message' && r.message.cardId === target.cardId);
         if (at < 0) return;
+        leaveBottom();
         v.scrollToIndex(at, { align: 'center' });
         const row = () => scrollRef.current?.querySelector<HTMLElement>(`[data-index="${at}"][data-message-id]`);
         timer = setTimeout(() => row()?.focus(), motion.slow);
@@ -666,6 +687,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
       const i = checklist >= 0 ? checklist : rows.findIndex(isCard);
       const r = rows[i];
       if (!r || r.kind !== 'message') return;
+      leaveBottom();
       v.scrollToIndex(i, { align: 'center' });
       setFlashId(r.message.id);
       clearTimeout(timer);
@@ -677,7 +699,7 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
       window.removeEventListener(REVEAL_EVENT, reveal);
       clearTimeout(timer);
     };
-  }, [chat.id, rows, cards, v]);
+  }, [chat.id, rows, cards, v, leaveBottom]);
 
   const jump = () => {
     stick.resetCount();
@@ -685,6 +707,15 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior: reduced ? 'auto' : 'smooth' });
   };
+  const jumpNow = useRef(jump);
+  jumpNow.current = jump;
+  useEffect(() => {
+    const onLatest = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === chat.id) jumpNow.current();
+    };
+    window.addEventListener(LATEST_EVENT, onLatest);
+    return () => window.removeEventListener(LATEST_EVENT, onLatest);
+  }, [chat.id]);
 
   return (
     <div ref={areaRef} className={styles.area} data-wide={wide || undefined}>

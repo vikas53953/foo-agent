@@ -94,10 +94,10 @@ test('AT-320 every Appearance row writes its setting and applies live, without r
   await expect(toggle(TID.settingsRowAppearanceAccent)).toHaveAttribute('aria-checked', 'true');
   await toggle(TID.settingsRowAppearanceAccent).click();
   await expect.poll(async () => (await current()).appearance.useWindowsAccent).toBe(false);
-  // Off → the brand indigo from tokens.css (02-3 §F28.3).
+  // Off → the brand accent from tokens.css (02-3 §F28.3; Grok blue since CR-0074).
   await expect
     .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()))
-    .toMatch(/^#2b3fd6$/i);
+    .toMatch(/^#0d7ef8$/i);
 
   await row(TID.settingsRowAppearanceZoom).getByRole('button').click();
   await page.getByRole('menuitem', { name: t('settings.appearance.zoom.value', { n: 125 }) }).click();

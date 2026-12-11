@@ -424,6 +424,23 @@ export class ChatLane {
     return unanswered.filter((m) => !isStopCommand(m.text.trim())).map((m) => ({ id: m.id, chatId: m.chatId }));
   }
 
+  /**
+   * CR-0066 (no 👀 on a plain chat message): a message the old engine took (`complete`, 👀 `seen`) goes back to `sent`, "the
+   * lane never took it", until this engine's intake turn takes it again and puts up the Thinking row. Left as it was, the
+   * bubble drew the old 👀 for as long as the new turn took to start (real-PC gate 8cc71ed, QA5 step 19). `sent` keeps it in
+   * `messagesUnanswered`, so a second restart before the turn still answers it.
+   */
+  async releaseCutOff(turns: { id: string; chatId: string }[]): Promise<void> {
+    const ops: DbOp[] = [];
+    for (const { id } of turns) {
+      if (this.taken.has(id) || this.inflight.has(id)) continue;
+      const m = await this.messageById(id);
+      if (m?.authorKind === 'user' && m.status === 'complete' && m.badge === 'seen')
+        ops.push({ op: 'update', table: 'messages', id, set: { status: 'sent', badge: null } });
+    }
+    if (ops.length) await this.tx(ops);
+  }
+
   answerCutOff(turns: { id: string; chatId: string }[]): void {
     const byChat = new Map<string, string[]>();
     for (const m of turns) {

@@ -9,8 +9,9 @@
   gap: var(--s1);
   min-height: var(--s9);
   padding: 0 var(--s2);
-  border-top: 1px solid var(--line);
-  background: var(--bg-sidebar);
+  /* CR-0074 (Grok F01, G4-settings#2): no top line and no fill of its own, so the sidebar is one shade. */
+  border-top: 0;
+  background: transparent;
 }
 .status {
   display: flex;
@@ -21,7 +22,7 @@
   min-height: var(--s7);
   padding: var(--s0) var(--s1);
   border: 0;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--fg-1);
   text-align: left;

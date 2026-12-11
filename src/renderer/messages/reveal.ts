@@ -3,6 +3,12 @@
 // centre and move focus to the card group). The request outlives the chat switch, so it is held here until that chat's
 // MessageList has the rows to scroll to.
 export const REVEAL_EVENT = 'foo:reveal-job';
+/** CR-0074 bot tiles: a tap on the open chat's tile brings its thread to the newest message (detail: the chat id). */
+export const LATEST_EVENT = 'foo:jump-latest';
+
+export function requestLatest(chatId: string): void {
+  window.dispatchEvent(new CustomEvent<string>(LATEST_EVENT, { detail: chatId }));
+}
 
 export type RevealTarget = { kind: 'job'; jobId: string } | { kind: 'card'; cardId: string };
 

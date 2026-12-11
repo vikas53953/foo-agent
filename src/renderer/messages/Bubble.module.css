@@ -188,17 +188,16 @@
   border-bottom-left-radius: var(--tail);
 }
 .me {
+  /* CR-0074 (F01): the user's message is a plain pill on the right, no shadow. */
   background: var(--bubble-me);
   color: var(--on-bubble-me);
-  box-shadow: var(--shadow-1);
+  box-shadow: none;
 }
 .them {
+  /* CR-0074 (F01): foo's bubble is a dark fill with a 1px subtle border (corners stay SV-01's 18 / 6 tail). */
+  border: 1px solid var(--line-strong);
   background: var(--bubble-foo);
   color: var(--on-bubble-foo);
-  box-shadow: var(--shadow-1);
-}
-:global([data-theme='dark']) .me,
-:global([data-theme='dark']) .them {
   box-shadow: none;
 }
 .me ::selection {
@@ -513,18 +512,30 @@
 /* ---- hover toolbar (§9.2) */
 .toolbar {
   position: absolute;
-  top: 0;
+  top: 50%;
   display: flex;
+  align-items: center;
+  /* An IconButton's 40px hit box reaches 2px past each side of its layout box (02 F5, U-5), so two of them need this 4px
+   * between them or their hit areas overlap by 4px. */
   gap: var(--s0);
+  transform: translateY(-50%);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--m-fast) var(--ease-standard);
 }
+/* CR-0074 (FS01): a subtle tray 6px beside the bubble, vertically centred; small grey icons that brighten on hover. */
 .toolbar[data-side='me'] {
-  right: calc(100% + var(--s1));
+  right: calc(100% + var(--s0) + var(--s-1));
 }
 .toolbar[data-side='them'] {
-  left: calc(100% + var(--s1));
+  left: calc(100% + var(--s0) + var(--s-1));
+}
+.toolbar .toolButton {
+  color: var(--fg-3);
+}
+.toolbar .toolButton:hover,
+.toolbar .toolButton:focus-visible {
+  color: var(--fg-1);
 }
 .row:hover .toolbar,
 .row:focus-within .toolbar,
@@ -934,6 +945,7 @@
   padding: 0 var(--s0);
   border-radius: var(--r-full);
   background: var(--bg-raised);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-16);
   /* §F7.1: the picker springs from the bubble (ReactionPicker sets transform-origin at the bubble's edge). */
   animation: picker-in var(--m-spring) var(--ease-spring);
@@ -943,9 +955,6 @@
     opacity: 0;
     transform: scale(calc(1 - 0.08 * var(--motion-move, 1)));
   }
-}
-:global([data-theme='dark']) .picker {
-  border: 1px solid var(--line);
 }
 .pickerOption,
 .pickerMore {
@@ -1075,11 +1084,12 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--fg-2);
+  /* CR-0074 (F01): a small grey steps line under the reply. */
+  color: var(--fg-3);
   font: var(--t-caption);
 }
 .workedButton:hover {
-  color: var(--fg-1);
+  color: var(--fg-2);
 }
 .steps {
   margin: 0;
@@ -1155,13 +1165,14 @@
   font: inherit;
   text-decoration: underline;
 }
+/* CR-0074 (FS02): plain grey text naming the step, 10px from its lead, a white shimmer band; no chrome. */
 .statusLine {
   display: flex;
   align-items: center;
-  gap: var(--s1);
+  gap: calc(var(--s1) + var(--s-1));
   padding-top: var(--s0);
-  font: var(--t-small);
-  color: var(--fg-2);
+  font: var(--t-body);
+  color: var(--fg-3);
 }
 .statusLine[data-indent] {
   padding-left: calc(var(--avatar-inline) + var(--s1));

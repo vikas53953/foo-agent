@@ -29,6 +29,7 @@ import { CardButton } from '../CardButton';
 import { CardFrame, CardTimeLabel, type CardTime } from '../CardFrame';
 import cardStyles from '../Card.module.css';
 import { logoFor } from './aiLogos';
+import { recordKeyVerdict } from './keyVerdict';
 import { CapDialog } from '../lazyCapDialogs';
 import { FinderChoice } from './FinderChoice';
 import {
@@ -53,7 +54,12 @@ import {
   VERIFY_LIMIT_MS,
   CLI_VERIFY_LIMIT_MS,
   isCliRow,
+  needsScan,
+  recalledFinderRows,
+  rememberFinderRows,
   dropMissingKeys,
+  rowSpins,
+  collapsedSummary,
   type FinderRow,
   type RowAction,
   type RowId,
@@ -115,10 +121,10 @@ export function AiFinder({ card, time }: { card: CardRow; time: CardTime }) {
         {using ? (
           <span className={styles.summaryText}>
             <Icon name="Checkmark" size={16} />
-            {t('setup.ai_finder.chosen', { AI: AI_NAME[using] })}
+            <span>{collapsedSummary(using)}</span>
           </span>
         ) : (
-          <span className={styles.summaryText}>{t('setup.ai_finder.lead')}</span>
+          <span className={styles.summaryText}>{collapsedSummary(using)}</span>
         )}
         <span className={styles.spacer} />
         <CardTimeLabel {...time} />
@@ -164,8 +170,9 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
   const offlineNow = useStore(selectConnection) === 'offline';
   const timeZone = settings?.locale.timeZone ?? time.timeZone;
   const capPaise = settings?.money.aiCapPaise ?? 100_000;
-  const [rows, setRows] = useState<FinderRow[]>(initialRows);
-  const [timeUp, setTimeUp] = useState(false);
+  const [remembered] = useState(() => recalledFinderRows(card.id));
+  const [rows, setRows] = useState<FinderRow[]>(() => remembered ?? initialRows());
+  const [timeUp, setTimeUp] = useState(!needsScan(remembered));
   const [view, setView] = useState<View>({ kind: 'block' });
   const [needsHelper, setNeedsHelper] = useState<ProviderId[]>([]);
   const [keyWatch, setKeyWatch] = useState<{ id: KeyProviderId; cardId: string } | null>(null);
@@ -177,7 +184,8 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
   const rowsRef = useRef(rows);
   useLayoutEffect(() => {
     rowsRef.current = rows;
-  }, [rows]);
+    rememberFinderRows(card.id, rows);
+  }, [rows, card.id]);
   const listRef = useRef<HTMLDivElement>(null);
   const say = useThrottledAnnounce();
 
@@ -192,6 +200,7 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
     (row: FinderRow) => {
       if (!alive.current) return;
       setRows((cur) => upsertRow(cur, row));
+      recordKeyVerdict(row);
       const status = rowStatus(row, timeZone);
       if (status) say(t('setup.ai_finder.row.announce', { AI: rowName(row), status }));
     },
@@ -248,10 +257,10 @@ function LiveFinder({ card, time }: { card: CardRow; time: CardTime }) {
   }, [test]);
 
   useEffect(() => {
-    void detect();
+    if (needsScan(remembered)) void detect();
     const settle = window.setTimeout(() => alive.current && setTimeUp(true), SETTLE_LIMIT_MS);
     return () => window.clearTimeout(settle);
-  }, [detect]);
+  }, [detect, remembered]);
 
   /** A helper the user went to install or sign in to: look again every 5 s and when the window regains focus. */
   const recheck = useCallback(async () => {
@@ -691,7 +700,7 @@ function FinderRowView({
   const status = needsHelper ? '' : rowStatus(row, timeZone);
   const action = needsHelper ? null : rowAction(row);
   const tone = rowTone(row);
-  const spinning = row.state === 'looking' || row.state === 'testing';
+  const spinning = rowSpins(row);
   // "✓ works" lands only on a live test passing (Testing → works), not when a row mounts already working.
   const [prev, setPrev] = useState(row.state);
   const [landed, setLanded] = useState(false);
