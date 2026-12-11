@@ -1,0 +1,18 @@
+{"t":"2026-12-11T07:26:22.442Z","journey":"G5-wrong-key","title":"Release gate: a fresh PC where the user pastes a wrong key, and types in the chat before any AI is connected","spec":"07-1 J2; 06-1 §2.2 key row; walkthrough UX-02-07..09","exe":"C:\\Users\\vikasmit\\AppData\\Local\\Programs\\foo\\foo.exe"}
+{"t":"2026-12-11T07:26:28.443Z","step":"launch","ok":true}
+{"t":"2026-12-11T07:26:28.458Z","i":0,"do":"waitFor","ok":true,"ms":11}
+{"t":"2026-12-11T07:26:28.766Z","i":1,"do":"click","ok":true,"ms":307}
+{"t":"2026-12-11T07:26:28.775Z","i":2,"do":"waitFor","ok":true,"ms":9}
+{"t":"2026-12-11T07:26:44.255Z","shot":"01-locked-composer.png"}
+{"t":"2026-12-11T07:26:44.257Z","i":3,"do":"wait","expect":"the message box says to connect an AI first; Send is not live","ref":"UX-02-03","ok":true,"ms":15006,"shot":"01-locked-composer.png"}
+{"t":"2026-12-11T07:26:44.666Z","i":4,"do":"click","via":"own-key row, then Anthropic","ok":true,"ms":409}
+{"t":"2026-12-11T07:26:44.672Z","i":5,"do":"waitFor","ok":true,"ms":6}
+{"t":"2026-12-11T07:26:44.711Z","i":6,"do":"fill","ok":true,"ms":38}
+{"t":"2026-12-11T07:26:45.611Z","i":7,"do":"click","ok":true,"ms":900}
+{"t":"2026-12-11T07:27:16.065Z","shot":"02-wrong-key.png"}
+{"t":"2026-12-11T07:27:16.065Z","i":8,"do":"wait","expect":"the key row says plainly the key did not work and offers to try again; no crash, no fake works","ok":true,"ms":30005,"shot":"02-wrong-key.png"}
+{"t":"2026-12-11T07:27:16.083Z","i":9,"do":"check","note":"a wrong key is never offered as Use","found":0,"ok":true,"ms":17}
+{"t":"2026-12-11T07:27:16.138Z","i":10,"do":"dump","ok":true,"ms":55}
+{"t":"2026-12-11T07:27:27.295Z","step":"appLog","lines":5,"dropped":0}
+{"t":"2026-12-11T07:27:27.335Z","step":"aiTurns","turns":0}
+{"t":"2026-12-11T07:27:27.339Z","step":"jobTrail","steps":0,"calls":0}

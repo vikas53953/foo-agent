@@ -1,0 +1,32 @@
+{"t":"2026-12-11T07:22:09.460Z","journey":"G3-restart","title":"Release gate: close foo while it is answering, and reopen; quit from the menu and reopen","spec":"04 §19.4 (cut-off reply); 09 (window, quit); B14","exe":"C:\\Users\\vikasmit\\AppData\\Local\\Programs\\foo\\foo.exe"}
+{"t":"2026-12-11T07:22:16.045Z","step":"launch","ok":true}
+{"t":"2026-12-11T07:22:16.723Z","i":0,"do":"send","typed":"Give me 5 tips to sleep better, one line each","sentAt":1796973736529,"sent":true,"before":0,"ok":true,"ms":664}
+{"t":"2026-12-11T07:22:20.071Z","shot":"01-mid-reply.png"}
+{"t":"2026-12-11T07:22:20.072Z","i":1,"do":"wait","expect":"foo is answering (Thinking row or words streaming)","ok":true,"ms":3007,"shot":"01-mid-reply.png"}
+{"t":"2026-12-11T07:22:28.114Z","step":"launch","ok":true}
+{"t":"2026-12-11T07:22:28.116Z","i":2,"do":"relaunch","feature":"install","ok":true,"ms":8041}
+{"t":"2026-12-11T07:22:28.636Z","shot":"02-after-reopen-wait-1.5s.png"}
+{"t":"2026-12-11T07:22:29.015Z","shot":"03-after-reopen-wait-3.0s.png"}
+{"t":"2026-12-11T07:22:29.324Z","shot":"04-after-reopen-wait-6.0s.png"}
+{"t":"2026-12-11T07:22:45.280Z","shot":"05-after-reopen.png"}
+{"t":"2026-12-11T07:22:45.281Z","i":3,"do":"waitReply","expect":"after reopening, the question is answered, or the cut-off reply shows Try again; never 👀 or the Thinking row left forever","timeline":[{"at":11672,"badges":["seen"],"reactions":[],"thinking":true,"streaming":0},{"at":13108,"badges":[],"reactions":[],"thinking":true,"streaming":0},{"at":19651,"badges":[],"reactions":[],"thinking":false,"streaming":1},{"at":22352,"badges":[],"reactions":[],"thinking":false,"streaming":0}],"watchShots":[{"at":11672,"mark":1500,"shot":"02-after-reopen-wait-1.5s.png","badges":["seen"],"reactions":[],"thinking":true,"streaming":0},{"at":11672,"mark":3000,"shot":"03-after-reopen-wait-3.0s.png","badges":["seen"],"reactions":[],"thinking":true,"streaming":0},{"at":11672,"mark":6000,"shot":"04-after-reopen-wait-6.0s.png","badges":["seen"],"reactions":[],"thinking":true,"streaming":0}],"firstReplyMs":8062,"newBubbles":1,"reactions":[],"ok":true,"duplicates":0,"lastReply":"Here are 5 tips to sleep better:\n\nGo to bed and wake up at the same time every day, even on weekends.\nPut your phone away 30 minutes before bed.\nKeep your room cool, dark and quiet.\nSkip tea, coffee and heavy meals for a few hours before sleeping.\nGet some sunlight and a short walk during the day.\n12:52 PM","kit":[],"replyFaults":[],"ms":16790,"shot":"05-after-reopen.png"}
+{"t":"2026-12-11T07:22:45.285Z","i":4,"do":"check","note":"no Thinking row stuck after the reopen","found":0,"ok":true,"ms":4}
+{"t":"2026-12-11T07:22:45.754Z","i":5,"do":"click","feature":"install","ok":true,"ms":468}
+{"t":"2026-12-11T07:22:46.857Z","shot":"06-more-menu.png"}
+{"t":"2026-12-11T07:22:46.857Z","i":6,"do":"wait","expect":"the menu shows Settings, Keyboard shortcuts and Quit only (batch 1)","feature":"install","ok":true,"ms":812,"shot":"06-more-menu.png"}
+{"t":"2026-12-11T07:22:46.888Z","i":7,"do":"key","ok":true,"ms":31}
+{"t":"2026-12-11T07:23:09.125Z","i":8,"do":"quit","feature":"install","ok":true,"ms":22236}
+{"t":"2026-12-11T07:23:15.019Z","step":"launch","ok":true}
+{"t":"2026-12-11T07:23:15.021Z","i":9,"do":"relaunch","feature":"install","ok":true,"ms":5895}
+{"t":"2026-12-11T07:23:18.302Z","shot":"07-after-quit-reopen.png"}
+{"t":"2026-12-11T07:23:18.302Z","i":10,"do":"wait","expect":"reopens on the same chat with all earlier messages; no error card","feature":"install","ok":true,"ms":3006,"shot":"07-after-quit-reopen.png"}
+{"t":"2026-12-11T07:23:18.874Z","i":11,"do":"send","typed":"are you still there?","sentAt":1796973798698,"sent":true,"before":0,"ok":true,"ms":571}
+{"t":"2026-12-11T07:23:20.531Z","shot":"08-still-there-wait-1.5s.png"}
+{"t":"2026-12-11T07:23:22.290Z","shot":"09-still-there-wait-3.0s.png"}
+{"t":"2026-12-11T07:23:25.300Z","shot":"10-still-there-wait-6.0s.png"}
+{"t":"2026-12-11T07:23:34.026Z","shot":"11-still-there.png"}
+{"t":"2026-12-11T07:23:34.027Z","i":12,"do":"waitReply","expect":"a normal short reply after the restart","timeline":[{"at":195,"badges":[],"reactions":[],"thinking":true,"streaming":0},{"at":7622,"badges":[],"reactions":[],"thinking":false,"streaming":1},{"at":8850,"badges":[],"reactions":[],"thinking":false,"streaming":0}],"watchShots":[{"at":1617,"mark":1500,"shot":"08-still-there-wait-1.5s.png","badges":[],"reactions":[],"thinking":true,"streaming":0},{"at":3257,"mark":3000,"shot":"09-still-there-wait-3.0s.png","badges":[],"reactions":[],"thinking":true,"streaming":0},{"at":6162,"mark":6000,"shot":"10-still-there-wait-6.0s.png","badges":[],"reactions":[],"thinking":true,"streaming":0}],"firstReplyMs":7445,"newBubbles":1,"reactions":[],"ok":true,"duplicates":0,"lastReply":"Yes, I'm right here. What do you need?\n\n12:53 PM","kit":[],"replyFaults":[],"ms":14826,"shot":"11-still-there.png"}
+{"t":"2026-12-11T07:23:34.151Z","i":13,"do":"dump","ok":true,"ms":124}
+{"t":"2026-12-11T07:23:35.395Z","step":"appLog","lines":9,"dropped":0}
+{"t":"2026-12-11T07:23:35.418Z","step":"aiTurns","turns":2}
+{"t":"2026-12-11T07:23:35.434Z","step":"jobTrail","steps":0,"calls":0}

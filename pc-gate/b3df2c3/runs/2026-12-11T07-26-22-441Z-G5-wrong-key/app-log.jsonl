@@ -1,0 +1,5 @@
+{"t":1796973983674,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796973996082,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":6867}
+{"t":1796974005970,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"anthropic-key:AI_KEY_INVALID","ms":480}
+{"t":1796974017678,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"codex-cli:UNKNOWN","ms":21584}
+{"t":1796974036459,"lvl":"error","mod":"approvals","evt":"EXPIRE_TICK_FAILED","kind":"UNKNOWN"}

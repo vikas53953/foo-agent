@@ -1,0 +1,15 @@
+{"t":1796973817663,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796973823187,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796973832493,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"setting"}
+{"t":1796973839297,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796973845584,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"setting"}
+{"t":1796973872355,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":5607}
+{"t":1796973876317,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":6805}
+{"t":1796973882635,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":6723}
+{"t":1796973888904,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":6418}
+{"t":1796973919037,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796973923789,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"setting"}
+{"t":1796973924730,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":5339}
+{"t":1796973931140,"lvl":"error","mod":"approvals","evt":"EXPIRE_TICK_FAILED","kind":"UNKNOWN"}
+{"t":1796973931141,"lvl":"error","mod":"drafts","evt":"DRAFT_TICK_FAILED","kind":"TypeError"}
+{"t":1796973931148,"lvl":"error","mod":"ipc","evt":"IPC_FAILED","kind":"ai:verify TypeError"}

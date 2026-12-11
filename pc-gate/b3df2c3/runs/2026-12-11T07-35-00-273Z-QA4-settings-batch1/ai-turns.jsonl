@@ -1,0 +1,1 @@
+{"started_at":1796974552853,"purpose":"intake","outcome":"ok","error_kind":null,"duration_ms":6356,"chat_id":"c_01a26406-de7b-7a2d-a205-6cf555d6fbb3","job_id":null,"provider_id":"claude-cli","billing":"plan","model_reported":"claude-fable-5-2","tokens_in":2,"tokens_out":58,"tokens_cache_read":658,"tokens_cache_write":11758,"cost_paise":1677,"cost_source":"reported"}

@@ -1,0 +1,9 @@
+{"t":1796973730983,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796973736531,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796973742124,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796973747911,"lvl":"info","mod":"engine","evt":"chat.turn_recovered"}
+{"t":1796973747918,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796973758600,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}
+{"t":1796973790074,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796973798704,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796973807368,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}

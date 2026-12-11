@@ -1,0 +1,10 @@
+{"t":1796974501435,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796974515783,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":7845}
+{"t":1796974545890,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"codex-cli:UNKNOWN","ms":30099}
+{"t":1796974552742,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796974559132,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"setting"}
+{"t":1796974566522,"lvl":"error","mod":"approvals","evt":"EXPIRE_TICK_FAILED","kind":"UNKNOWN"}
+{"t":1796974566523,"lvl":"error","mod":"drafts","evt":"DRAFT_TICK_FAILED","kind":"TypeError"}
+{"t":1796974568209,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796974582502,"lvl":"error","mod":"approvals","evt":"EXPIRE_TICK_FAILED","kind":"UNKNOWN"}
+{"t":1796974582503,"lvl":"error","mod":"drafts","evt":"DRAFT_TICK_FAILED","kind":"TypeError"}

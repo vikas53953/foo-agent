@@ -1,0 +1,1648 @@
+[
+  {
+    "id": "G1-first-run#0",
+    "verdict": "works",
+    "summary": "The first-run screen opens in dark mode with the foo face and wordmark, a welcome card with a \"Let's go\" button, and no blank area, error, or batch-1-forbidden elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#5",
+    "verdict": "works",
+    "summary": "Claude shows as working, ChatGPT ends with a plain reason ('slow to answer' with Test again), Gemini and this PC's AI show 'not found', the key row offers 'Add in secret box', and the message box stays locked with 'Connect your AI first, then we can talk.'",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#1",
+    "verdict": "works",
+    "summary": "The dark welcome screen shows a friendly 'Hi, I'm foo.' card with a 'Step 1 of 2' pill in the header and one clear 'Let's go' button, which matches the expected outcome.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#4",
+    "verdict": "works",
+    "summary": "The Find your AI card is mid-scan as expected: Claude and ChatGPT show 'Testing…', Gemini and the local AI say 'not found', and 'Your own key' offers 'Add in secret box'. It is dark, which is correct on this PC.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#14",
+    "verdict": "works",
+    "summary": "The name card asks 'What should I call myself?' with a 'Type a name' box, Keep \"foo\" and 🎲 Surprise me, and the header says step 2 of 2, so it matches the expected outcome in a dark theme.",
+    "problems": [
+      "The header says the step twice: the pill reads 'Step 2 of 2 · Name it and pick a face' and the text beside it reads 'Setting up · step 2 of 2'. This is minor.",
+      "The card has an extra 'That's it' button that the reference does not show. It is sensible for confirming a typed name, so it is not a fault."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#17",
+    "verdict": "works",
+    "summary": "The name card stays open with \"😋!!\" in the box and a plain red message, \"Use at least one letter.\", and the name is not accepted.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#19",
+    "verdict": "works",
+    "summary": "The name card shows \"Chotu 😊\" typed in the box, with That's it, Keep \"foo\" and a dice button (labelled Surprise me) below it, in dark mode as expected.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#21",
+    "verdict": "wrong-design",
+    "summary": "The face picker works, with four round faces and the living face ticked and marked Default, but it is laid out as a 2x2 grid of boxed tiles instead of the reference's single row of four.",
+    "problems": [
+      "The four faces sit in a 2x2 grid of dark square tiles with number badges (1–4). The reference shows one row of four bare round faces. The grid leaves a large empty area to the right of the card.",
+      "Only the first face has a caption (\"Living face\" / \"Default\"). The other three are unlabelled, where the reference captions them Flower, Half moon and Star. The default marker is also split over two lines instead of the reference's \"Living face (default)\".",
+      "The buttons under the faces read \"Use this face\" and \"Surprise me\" with a dice emoji. The reference has \"New faces\" and \"Use my own picture\", so there is no way to pick your own picture."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#27",
+    "verdict": "works",
+    "summary": "The name step ends with the app called Chotu 😊, the style is confirmed in one short line (\"Straight to the point. Got it. 🎯\"), a greeting follows, and the composer reads \"Message Chotu 😊\" and is unlocked.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#23",
+    "verdict": "wrong-design",
+    "summary": "The flower face (2) has a blue ring and a tick, so the ring works, but only the first face has a name under it and the left chat row still looks dimmed.",
+    "problems": [
+      "Only face 1 shows a name ('Living face' / 'Default'). Faces 2, 3 and 4 have just a small number and no name, though the reference names Flower, Half moon and Star. The chosen flower face is not named either.",
+      "The chat row on the left (and the small tile above it) still shows the grey, dimmed living face with a greyed 'Chotu' title, whereas the reference shows a clear, non-grey row.",
+      "The picker offers 'Use this face' and 'Surprise me', and the header step pill reads 'Step 2 of 2', where the reference has 'Step 2 of 4' with 'New faces' and 'Use my own picture'. The expected outcome says to follow the approved behaviour, so this may be intended."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#31",
+    "verdict": "works",
+    "summary": "After reopening, the same Chotu chat is still there with its setup history, the same name and flower face, no setup card, and no error.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G1-first-run#25",
+    "verdict": "works",
+    "summary": "The 'How should I talk to you?' card shows Calm, a bit funny (marked Best fit and highlighted), Straight to the point, Warm and chatty, and Something else… with Skip, in a clean dark theme that matches the reference's look.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#0",
+    "verdict": "works",
+    "summary": "The welcome card shows \"Hi, I'm foo\" with the \"Setting up · step 1 of 2\" header and a \"Let's go\" button, and the dark theme and \"Uses your plan\" label match the step's expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#2",
+    "verdict": "works",
+    "summary": "The Find your AI card is on screen with the scan still running (Claude and ChatGPT say Testing...), and the \"Your own key\" row offers \"Add in secret box\", so the expected outcome is met in dark mode.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#15",
+    "verdict": "works",
+    "summary": "The first chat shows the warm hello with three things to try and an unlocked composer, and the dark theme matches this PC.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#19@1500",
+    "verdict": "works",
+    "summary": "While foo is still working on \"hi foo, kaise ho?\", the Thinking row (foo's small face) sits where the typing dots would be, and the user's message carries no 👀 or other badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#12",
+    "verdict": "works",
+    "summary": "Step 2 of 2 shows the name card with 'What should I call myself?', a name box and three buttons, and the AI finder is collapsed to the single line 'Using Claude (your AI)' with a green tick.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#19@3000",
+    "verdict": "works",
+    "summary": "At 3.1 s the screen shows foo's Thinking row and \"typing...\" status, with no reply started yet and no 👀 on the user's message.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#19",
+    "verdict": "works",
+    "summary": "The reply is a short, warm Hinglish answer to \"hi foo, kaise ho?\" that matches the expected text, with no jargon, stray helpers, or visual faults on the screen.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#21@3000",
+    "verdict": "works",
+    "summary": "While foo is still working on the joke, the Thinking row (foo's small face) shows where the reply will appear, the user's message carries no 👀 or other badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#21@1500",
+    "verdict": "works",
+    "summary": "foo is visibly working on the joke request: the small foo face sits where the typing dots would be, the header and sidebar both say \"typing...\", and the user's message has only the normal delivery ticks with no 👀.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#21@6000",
+    "verdict": "works",
+    "summary": "foo's reply to the joke request is on screen with no 👀 on the user's message and no Thinking row, and the stop button shows the reply is still being produced, as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#23@3000",
+    "verdict": "works",
+    "summary": "While foo is still working on the booking request, the screen shows the Thinking face row, the user's message carries no 👀 badge, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#23@6000",
+    "verdict": "works",
+    "summary": "While foo is still working on the booking request, the Thinking row shows under the user's message, no 👀 badge appears, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#21",
+    "verdict": "wrong-design",
+    "summary": "The joke arrived in a natural Hindi and English mix and the chat scrolled to the end, but a row of three chips is still above the message box, and the expected outcome says that row should have gone once the joke was asked.",
+    "problems": [
+      "The chips row (\"Ek aur sunao\", \"Koi paheli poocho\", \"Ek shayari sunao\") is still above the composer, although the expected outcome says the chips row went when the joke was asked.",
+      "The joke is only loosely coherent: the \"maachis mandir mein thi\" punchline doesn't land well, though it is readable and in the user's language mix."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#23@1500",
+    "verdict": "works",
+    "summary": "The screen shows foo is working on it: foo's small face sits in the Thinking row below the user's message, the header and chat list say \"typing...\", and the message has no 👀 badge. Nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#23",
+    "verdict": "works",
+    "summary": "foo refused the booking request in plain words with no checklist or plan card, matching the expected batch-1 line.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#25@1500",
+    "verdict": "works",
+    "summary": "While waiting 1.7 s in, the screen shows foo's small face in the Thinking spot below the user's cab message, with no 👀 on that message, no partial reply, and nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#27@1500",
+    "verdict": "works",
+    "summary": "While foo is still answering, the screen shows the small foo face as the Thinking row with no reply text yet, the user's \"did you book the cab?\" has no 👀, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#25@3000",
+    "verdict": "wrong-design",
+    "summary": "The Thinking row (foo's small face) is showing and the user's message has no 👀, but a stray caption \"foo read: Sat 12 Dec, 6:00 AM\" sits under the user's message and makes no sense.",
+    "problems": [
+      "Under \"Book me a cab to the airport at 6 am tomorrow\" there is a caption \"foo read: Sat 12 Dec, 6:00 AM\". The message was sent at 12:47 PM, so a read time of 6:00 AM tomorrow is wrong and confusing. It looks like the app took the time from the user's text, and it adds a line the other messages don't have.",
+      "The Thinking row is only foo's face with no label or dots. It is visible but faint and easy to miss next to the 'typing...' text in the header."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#25@6000",
+    "verdict": "works",
+    "summary": "6 s after the cab request foo is plainly working: the small face sits in the Thinking row, the header and chat list say \"typing...\", the stop button shows in the message box, and the user's message has no 👀 and nothing is stuck or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#25",
+    "verdict": "wrong-design",
+    "summary": "foo's reply plainly says it can't book things yet, with no 👀, checklist or memory words, but a stray line under the user's message reads 'foo read: Sat 12 Dec, 6:00 AM'.",
+    "problems": [
+      "Under the user's 'Book me a cab…' bubble there is a small grey line, 'foo read: Sat 12 Dec, 6:00 AM'. It suggests foo understood the time and set up a task or reminder, which contradicts the reply saying it can't do tasks yet. The wording is also unclear to an ordinary user."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#27@3000",
+    "verdict": "works",
+    "summary": "The reply is still pending, and the screen shows foo's face as the Thinking row under the user's \"did you book the cab?\" with no badge on that message, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#27@6000",
+    "verdict": "works",
+    "summary": "The screen shows foo answering the cab question plainly while the reply is still being written, with no Thinking row, no badge on the user's message, and no stuck or overlapping elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#29@1500",
+    "verdict": "works",
+    "summary": "While foo was still working on \"remember that I am vegetarian\", the screen showed foo's face as the Thinking row, the user's message had no 👀 badge, and nothing was stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#29@3000",
+    "verdict": "works",
+    "summary": "The screen shows foo's Thinking row (its small face with no words yet) after the vegetarian message, with no 👀 badge on the user's message and nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#27",
+    "verdict": "works",
+    "summary": "foo answers 'did you book the cab?' with a plain 'No, I haven't booked the cab. I can't do tasks like booking yet', with no memory or 'no record' wording, and the screen looks clean.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#29",
+    "verdict": "works",
+    "summary": "foo answers the memory request with one plain bubble saying it can't remember things yet, with no memory chip and no \"Noted\".",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#32@1500",
+    "verdict": "works",
+    "summary": "While foo works on \"Switch to dark mode\", the Thinking row (foo's small face) shows where typing dots would be, the user's message has no 👀 badge, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#29@6000",
+    "verdict": "broken",
+    "summary": "6 seconds after the user sent \"remember that I am vegetarian\", the screen shows no Thinking row (foo's small face) and no reply being written, so nothing tells the user foo is working on it.",
+    "problems": [
+      "The Thinking row, foo's small face where typing dots would be, is missing below the user's message, although the step expects it to be shown.",
+      "The chat shows no sign of progress after \"remember that I am vegetarian\". The area under it is empty, so it looks as if foo ignored the message or is stuck.",
+      "The sidebar preview reads \"I can't remember things for you yet…\" at 12:48 PM, while the open chat has no such reply yet. The preview and the thread disagree."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#32@3000",
+    "verdict": "works",
+    "summary": "At 3.0 s the screen shows foo's face as the Thinking row under the user's \"Switch to dark mode\" message, with no 👀 badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#32@6000",
+    "verdict": "works",
+    "summary": "While foo is still thinking about \"Switch to dark mode\", the screen shows only the small foo face where the typing dots would be, with no badge on the user's message and no stuck, blank or overlapping elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#32",
+    "verdict": "works",
+    "summary": "The screen is in dark mode and shows the single centred line \"Changed: Theme → Dark. Undo\" under the user's \"Switch to dark mode\" message, as the expected outcome says.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "B1-batch1#34",
+    "verdict": "works",
+    "summary": "The top-left menu shows only Settings (Ctrl+,), Keyboard shortcuts (Ctrl+/) and Quit foo, matching the expected outcome, and the app is in dark mode as this PC's theme requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#1@3000",
+    "verdict": "works",
+    "summary": "At 3 seconds after \"hi\", the screen shows the Thinking face where typing dots would be, a typing indicator in the header and sidebar, no badge on the user's message, and the Stop button, with no reply text yet and nothing stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#1@1500",
+    "verdict": "works",
+    "summary": "1.6 s after the user sent \"hi\", the screen shows the typing state in the header and chat list, a small face on the Thinking row below the user's message, and a Stop square on the round button. There is no 👀 on the user's message, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#3@1500",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's small flower face with a blue dotted ring) sits where typing dots would be, the user's message carries no badge, and no partial reply is shown, which is correct at 1.6 s.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#1",
+    "verdict": "wrong-design",
+    "summary": "The chat works: \"hi\" got one short, friendly reply (\"Hi! What do you need today?\") and there is no 👀 on the message. But the bottom-left status still says \"Checking Claude…\" with a grey dot after Claude has already answered.",
+    "problems": [
+      "The bottom-left status still reads \"Checking Claude…\" with a grey dot even though a reply has arrived. The reference shows a settled \"Claude ready\" with a green dot, so this looks stuck and contradicts the working reply.",
+      "The waiting state (Thinking row with foo's face, Stop button) is not visible in this frame because the shot was taken after the reply. It cannot be confirmed from this image."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#1@6000",
+    "verdict": "works",
+    "summary": "Six seconds after \"hi\", foo's reply \"Hi! What do you need today?\" is showing under its name. The Thinking row is gone and there is no 👀 on the user's message. The round button is still Stop while foo finishes, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#3@3000",
+    "verdict": "works",
+    "summary": "The Thinking row shows where the typing dots would be, no 👀 appears on the user's message, and no reply is partly written yet, which matches the expected waiting state.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#3@6000",
+    "verdict": "works",
+    "summary": "While foo is still answering, the Thinking face sits under the user's Hinglish message, the message has no 👀 or other badge, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#5@1500",
+    "verdict": "works",
+    "summary": "The Hindi question shows with no badge, and the foo face with its dotted ring sits below it as the Thinking row, with no reply text started yet.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#5@3000",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's face in a blue dotted ring) sits where the reply will go, the user's Hindi message carries no badge or 👀, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#5@6000",
+    "verdict": "works",
+    "summary": "The Hindi question is sent with no badge, and the Thinking row (foo's face with the dotted ring) shows below it while foo waits, with no partial reply and nothing stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#7@1500",
+    "verdict": "works",
+    "summary": "While foo is still working on the Punjabi joke request, the Thinking row (foo's small face with a dotted ring) shows, the user's message has no 👀, no reply has started, and the Punjabi text renders cleanly.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#3",
+    "verdict": "works",
+    "summary": "foo replied in friendly Roman-script Hinglish in 7.8 s, with a short motivating plan that answers the user's message and no jargon, error or stray 👀.",
+    "problems": [
+      "The date \"Sat 12 Dec\" in the reply is underlined and coloured like a web link, which looks slightly odd inside a casual chat message.",
+      "The 💪 emoji sits alone on its own line below the last sentence even though there was room beside it, which looks a little untidy."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#5",
+    "verdict": "wrong-design",
+    "summary": "Hindi renders properly and foo answers in Hindi, saying it cannot check today's live weather, but \"Fri 11 Dec\" in the reply is shown as a blue link.",
+    "problems": [
+      "The date \"Fri 11 Dec\" in foo's reply is a blue underlined link, as if it were clickable. A plain date should be plain text.",
+      "The reply puts an English date, \"Fri 11 Dec\", inside a Hindi sentence, which looks out of place.",
+      "The 22–24°C day range and the 8–10°C night range are stated with some confidence even though the reply says it cannot see today's weather. They are labelled as typical December values, so this is minor."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#7@3000",
+    "verdict": "works",
+    "summary": "The Punjabi message shows properly with no 👀, the small face sits where the typing dots would be, and the header and chat list say \"typing…\", so the screen shows foo is working on the reply, with nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#7",
+    "verdict": "works",
+    "summary": "The Punjabi joke renders in clean Gurmukhi, and the reply tells the joke in Punjabi as the expected outcome describes, with no error, jargon or forbidden elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#7@6000",
+    "verdict": "works",
+    "summary": "The Punjabi request shows as sent with no 👀, no Thinking row is shown, and foo's Punjabi reply is already being written, which is the expected state at 6.0 s.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#9@1500",
+    "verdict": "works",
+    "summary": "The user's message has no badge, the Thinking row (foo's small face with a dotted ring) shows where the reply will start, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#9@3000",
+    "verdict": "works",
+    "summary": "While foo is still thinking, the Thinking row (foo's small face with a dotted ring) sits under the user's question, no badge is on that message, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#9@6000",
+    "verdict": "works",
+    "summary": "foo is visibly writing its answer to the Australia question: the reply is appearing, the Thinking row is gone, and the user's message has no badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#9",
+    "verdict": "works",
+    "summary": "foo answered the misspelled question with \"Canberra is the capital of Australia\" in one short bubble, with no comment on the spelling.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#11@1500",
+    "verdict": "works",
+    "summary": "While the story is being prepared, the Thinking row (foo's small face with a dotted ring) shows where typing dots would be, the user's message has no 👀 (only the normal delivery ticks), and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#11@3000",
+    "verdict": "works",
+    "summary": "The user's story request is sent with no badge, the Thinking row shows under it, and the header and sidebar both say Chotu is typing, with no reply yet and nothing stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#11",
+    "verdict": "works",
+    "summary": "The three-paragraph tiger story streams in complete and readable, the action buttons sit below the bubble without covering any words, and no batch-1 exclusions appear.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#16",
+    "verdict": "works",
+    "summary": "The chat ends on Chotu's finished story with no new empty bubble after it, and the input box is empty with its placeholder showing, so the empty-Enter press sent nothing.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#11@6000",
+    "verdict": "works",
+    "summary": "At 6 seconds foo's reply is partly written, with no Thinking row and no 👀 on the user's message, and the stop button shows that foo is still working.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#18@6000",
+    "verdict": "works",
+    "summary": "The reply is being written word by word, with no Thinking row and no 👀 on the user's message, which is the expected state at 6.1 s.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#18",
+    "verdict": "works",
+    "summary": "The two-line paste with a blank line between went out as one bubble with the blank line kept, and foo replied once with the expected text.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#18@1500",
+    "verdict": "broken",
+    "summary": "The Thinking row (foo's small face where typing dots would be) is not visible below the user's new message, so the one sign the screen must show while foo works is missing.",
+    "problems": [
+      "No Thinking row appears under the user's 'line one / line three after a blank line' bubble. The chat ends at that bubble and the composer starts right below it.",
+      "The only working signs are the small 'typing…' text in the header and the chat list, and the stop button in the message box. These are faint and are not the Thinking row the outcome calls for.",
+      "The previous long Bagha story reply, marked 'Rewritten' with 'Show earlier answer', fills most of the screen. A user cannot tell that foo is now working on the new message."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#18@3000",
+    "verdict": "broken",
+    "summary": "The test expects a Thinking row (foo's small face) under the user's new message, but none is visible; the only sign of work is the small \"typing...\" in the header and chat list, plus a stop button in the composer.",
+    "problems": [
+      "No Thinking row (foo's face where typing dots would be) appears below the user's message \"line one / line three after a blank line\", although the Thinking row was expected to be shown.",
+      "The new message sits at the very bottom edge against the composer, with no space or row beneath it, so a user cannot tell inside the chat that foo is working on it.",
+      "The visible foo reply is an older story with a \"Rewritten\" label and a \"Show earlier answer\" link, so the screen looks as if foo is answering something other than the message just sent."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#20@1500",
+    "verdict": "works",
+    "summary": "While foo is still working on the reply to \"thanks 🙏\", the screen shows the Thinking row beside the chat with no partial reply, no emoji on the user's bubble, and no stuck or overlapping controls.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#20@3000",
+    "verdict": "works",
+    "summary": "At 3.0 s after \"thanks 🙏\" the screen shows foo's small Thinking face under the user's message, with no badge on it and no reply yet, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#20",
+    "verdict": "works",
+    "summary": "After \"thanks 🙏\" the user's bubble shows a small heart reaction and foo sends no reply, which matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#22@1500",
+    "verdict": "works",
+    "summary": "The user's \"asdfghjkl qwerty ???\" message has no badge, and the foo Thinking row (the dotted-ring avatar) shows below it while the reply is pending, with nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#20@6000",
+    "verdict": "works",
+    "summary": "Chotu reacted to the \"thanks 🙏\" bubble with a small reaction, sent no reply, and the screen shows no Thinking row, no 👀, and nothing stuck or overlapping.",
+    "problems": [
+      "The small reaction on the user's bubble is a red heart, while the reference shows 👍. This is minor and still a quiet acknowledgement."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#22@6000",
+    "verdict": "works",
+    "summary": "foo's reply to the keyboard-mashing message is being written word by word, the user's message carries no badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#22@3000",
+    "verdict": "works",
+    "summary": "3 seconds after the user sent \"asdfghjkl qwerty ???\", foo's small face shows where typing dots would be, the header and chat list say \"typing…\", and the message carries no 👀 and nothing is stuck or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#22",
+    "verdict": "works",
+    "summary": "foo replied in 8.7 seconds with a short, friendly note that the message looked like keyboard mashing and asked what the user wants to ask. There is no error, crash or jargon, and the dark screen is clean.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#26@1500",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's face with the dotted ring) shows under the user's \"maine kal cab book karne bola tha, ho gaya kya?\" message, the user's message carries no 👀, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#26@3000",
+    "verdict": "works",
+    "summary": "The user's message has no 👀 badge, the Thinking row (foo's face with a dotted ring) shows below it, and no reply text is half-written, which matches the expected waiting state.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#26@6000",
+    "verdict": "works",
+    "summary": "The screen shows foo's Thinking row (the small face with a dotted ring) under the user's message, the header and sidebar read \"typing...\", and the user's message carries no 👀 badge, with no reply text started yet.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G2-chat#26",
+    "verdict": "works",
+    "summary": "foo plainly says it cannot make bookings yet and that the cab was not booked, with no fake confirmation and no \"I have no record\" wording.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#1",
+    "verdict": "works",
+    "summary": "The last message \"Give me 5 tips to sleep better\" has a Thinking row under it, so foo is answering as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#3@3000",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's face with a spinning ring) sits under the user's \"Give me 5 tips to sleep better\" message, which shows the seen ticks with no 👀, and nothing is stuck, blank, or overlapping at this moment.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#3@6000",
+    "verdict": "works",
+    "summary": "While foo was still answering, the Thinking row (foo's small face with a dotted ring) sat where typing dots would be, the user's message showed the seen double tick, and no 👀 appeared on it.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#3",
+    "verdict": "works",
+    "summary": "After reopening, the sleep question is answered with five tip lines, with no 👀 marker or stuck Thinking row.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#3@1500",
+    "verdict": "broken",
+    "summary": "The Thinking row (foo's small face with the dotted ring) is shown, but the user's message \"Give me 5 tips to sleep better, one line each\" has a 👀 badge on its lower-left corner, which the expected outcome forbids.",
+    "problems": [
+      "A 👀 badge sits on the lower-left corner of the user's message bubble. A plain chat message must not carry 👀.",
+      "The 👀 is meant to be a \"seen\" badge, but it shows as the forbidden emoji."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#6",
+    "verdict": "works",
+    "summary": "The menu opened from the three-dot button shows only Settings, Keyboard shortcuts and Quit foo, as the batch-1 expected outcome requires, with no extra items or jargon.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#10",
+    "verdict": "works",
+    "summary": "After the quit and reopen, foo lands on the Chotu chat with earlier messages in place, shows no error card, and the new reply on screen answers the sleep question the user typed.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#12@1500",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's face with a blue dotted ring) sits where the typing dots would be, the user's \"are you still there?\" has no badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#12@3000",
+    "verdict": "works",
+    "summary": "The Thinking row shows under the user's \"are you still there?\" message, with no reply being written yet, no badge on the user's message, and no stuck, blank or overlapping elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#12@6000",
+    "verdict": "works",
+    "summary": "At 6.2 s the screen shows foo's Thinking row (the small face with a dotted ring) under the user's \"are you still there?\" message, with no reply text yet, no 👀 on the user's message, and nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G3-restart#12",
+    "verdict": "works",
+    "summary": "After the restart, foo gave a short, on-topic reply to \"are you still there?\" with no errors, stuck states, or jargon on screen.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#2@1500",
+    "verdict": "works",
+    "summary": "While foo is still working on \"dark mode kar do please\", the Thinking row shows under the message, the user's message has no 👀 badge, and no reply text or error is on screen.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#2@3000",
+    "verdict": "works",
+    "summary": "At 3.0 s the screen shows the user's \"dark mode kar do please\" with no badge, the Thinking face below it, and the chat header and sidebar reading \"typing...\", with no reply half-written, no blank or overlapping areas, and no jargon.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#2@6000",
+    "verdict": "works",
+    "summary": "Six seconds after \"dark mode kar do please\", the screen shows the Thinking row (foo's small face with a blue ring) with no reply text yet, no badge on the user's message, and no overlapping or blank areas.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#2",
+    "verdict": "works",
+    "summary": "The whole app is dark, and the reply under the user's \"dark mode kar do please\" reads \"Changed: Theme → Dark. Undo\" as a single line, matching foo's stated reply.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#5@3000",
+    "verdict": "works",
+    "summary": "The user's message has no 👀 badge, no Thinking row or partial reply is shown, and the app has already applied the light theme with a clear \"Changed: Theme → Light. Undo\" confirmation, with nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#5@6000",
+    "verdict": "works",
+    "summary": "The screen shows the theme change applied (\"Changed: Theme → Light.\" with Undo), no badge on the user's message, no Thinking row, no half-written reply, and nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#5",
+    "verdict": "works",
+    "summary": "After the user asked to go back to light, the app switched to a light theme and shows the one-line confirmation \"Changed: Theme → Light. Undo\" under the message, as expected.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#5@1500",
+    "verdict": "works",
+    "summary": "The theme change to Light has already happened, with a 'Changed: Theme → Light. Undo' line under the user's message, so no Thinking row is needed. Nothing is stuck, blank or overlapping, and the message has no 👀.",
+    "problems": [
+      "The chat list still shows a blue unread badge '1' on Chotu while that chat is open, which looks slightly off. It is minor."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#18@1500",
+    "verdict": "works",
+    "summary": "The reply is still pending: the Thinking face sits where the typing dots would be, the user's \"make the text bigger\" message has no 👀 badge, no reply text is being written yet, and nothing overlaps or is blank.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#8",
+    "verdict": "works",
+    "summary": "Settings opens on a real Account & your AI page with a left list of only four pages (Account & your AI, Appearance, Keyboard shortcuts, About) and rows for Using Claude (your AI) with 'works · checked 5 min ago', Test now and Change, Backup AI, and How it's paid, with no hidden-feature pages or money or spend lines shown.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#10",
+    "verdict": "wrong-design",
+    "summary": "The AI section shows the right content (Using Claude (your AI), works · checked 5 min ago, Test now, Change, no key visible), but the Settings screen looks different from the reference page.",
+    "problems": [
+      "Settings opens as a white card floating on a grey dimmed backdrop. The reference is a full-width, flat page with no dimming, so this reads as a pop-up rather than a page.",
+      "The 'Your own key' row with 'Add in secret box' is not visible. Only 'Add another AI' is shown, so the key row the outcome mentions is not directly on this screen.",
+      "The Backup AI row shows 'None' with a dropdown. The reference shows 'Backup AI: ChatGPT' with a Change button. The row layout and wording differ, and the status line sits in a separate row under 'Using' instead of the reference's 'Using: Claude (your AI)' single line."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#13",
+    "verdict": "works",
+    "summary": "The Appearance page shows the Theme control with Same as Windows, Light and Dark, and Light is clearly highlighted as the current choice. The \"Use my Windows accent colour\" toggle is off, as expected, and the light screen fits a user who has just picked Light.",
+    "problems": [
+      "The \"Show Chotu 😊's eyes\" label has a stray gap between the emoji and the apostrophe-s. This is a minor wording and spacing flaw.",
+      "The Settings panel is a floating window over a greyed-out screen. The reference shows a full-page layout, so the look differs, though the expected outcome is still met."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#18",
+    "verdict": "wrong-design",
+    "summary": "The text-size request worked: a 'Changed: Zoom → 110%. Undo' line appeared under the user's message. The screen is cut off on the right and still shows a stale theme change.",
+    "problems": [
+      "The window is clipped on the right edge. The user's bubble 'make the text bigger' has its timestamp cut off ('12:55'), and the header pill and bubbles run past the edge.",
+      "The zoom did not visibly change the text. Everything looks the same size as in the earlier steps, so the 'Changed: Zoom → 110%' line is not backed by anything the user can see.",
+      "The 'Changed: Theme → Light. Undo' line from an earlier step is still in the chat even though the screen is dark. This looks like a leftover or contradictory state.",
+      "The 'Find your AI' card is still showing 'Testing...' for ChatGPT. This is unrelated clutter with a spinner left over, sitting between the user's request and the reply."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G4-settings#18@3000",
+    "verdict": "works",
+    "summary": "3.1 s after the user sent \"make the text bigger\", the screen shows foo's small face as the Thinking row below the message, with no 👀 on the user's message and nothing blank or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "G5-wrong-key#8",
+    "verdict": "wrong-design",
+    "summary": "The key row says plainly that the key didn't work and offers 'Replace key', with no crash or fake success, but the screen still shows a saved-key card that sits oddly against that failure.",
+    "problems": [
+      "A separate 'Anthropic key' card below says 'Anthropic key · saved Fri 11 Dec' with Replace and Remove, which sits next to a row saying the same key didn't work. A user can read this as the key being fine, or as two conflicting key boxes.",
+      "The word 'Anthropic' is jargon for a non-technical user. The card also doesn't say the key failed, so it looks like a normal saved key.",
+      "The red 'didn't work. It may be old or typed wrong.' text sits in a narrow right-aligned column that wraps onto two lines and looks cramped beside the 'Replace key' button.",
+      "The 'Anthropic key' row is separate from 'Your own key / Add in secret box', so which row is the key row is unclear."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#0",
+    "verdict": "works",
+    "summary": "The welcome card reads \"Hi, I'm foo.\" with the \"Setting up · step 1 of 2\" header, the plain \"Let's go\" button, and the \"Uses your plan\" line, which matches the expected step with no visible faults.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#2",
+    "verdict": "works",
+    "summary": "The 'I'm looking for the AI you already use' card is on screen with Claude and ChatGPT still showing 'Testing...' (an allowed scan state), and the 'Your own key' row offers 'Add in secret box'.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#15",
+    "verdict": "works",
+    "summary": "The chat greets the user warmly, shows three starter chips (What can you do?, Help me write a message, Plan my day with me), and the composer reads \"Message foo\" and looks unlocked.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#12",
+    "verdict": "works",
+    "summary": "Step 2 of 2 shows the name card with the finder collapsed to a single 'Using Claude (your AI)' line, followed by a name field and the 'That's it', 'Keep \"foo\"' and 'Surprise me' buttons.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#3",
+    "verdict": "wrong-design",
+    "summary": "The scan has settled and every row shows a result or a plain reason, with the key row waiting on 'Add in secret box'. But the card still reads as if it is searching.",
+    "problems": [
+      "The card heading still says \"I'm looking for the AI you already use…\" although every row has finished.",
+      "The blue progress bar is only about half full and looks like it is still running, which contradicts the finished results and the \"Use Claude\" button below.",
+      "A line of faint text above the date (\"Start of your chat with foo\") is cut off and hidden behind the top header pill.",
+      "The ChatGPT row says \"signed in\" but also \"slow to answer\" in orange next to \"Test again\", so it is unclear whether ChatGPT is usable.",
+      "The first message reads \"Hi, I'm foo. → Let's go\", an odd arrow-style bubble that looks like a leftover label."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#17@1500",
+    "verdict": "works",
+    "summary": "The screen shows foo's face as the Thinking row before any reply text, the user's message has no 👀 or other badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#17@3000",
+    "verdict": "works",
+    "summary": "foo's Thinking row (its small face) sits under the user's message with no 👀 on it, the header and sidebar show \"typing...\", and nothing is blank, stuck or overlapping while the Claude reply is pending.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#17@6000",
+    "verdict": "works",
+    "summary": "The screen shows foo's small face as the Thinking row before any reply words, the user's message has no 👀 badge, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#17",
+    "verdict": "works",
+    "summary": "foo answered the Hindi-English chai-or-coffee question in one line, and no 👀 appears on the screen.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#18",
+    "verdict": "works",
+    "summary": "The screen shows no job filter chips, no spend line, no 👀 on the plain chat reply, and foo answers the user's question directly.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#22",
+    "verdict": "works",
+    "summary": "Try again replaced the earlier answer in the same bubble, which now reads \"Rewritten 12:58 PM\", and the new Hinglish reply answers the chai-or-coffee question.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#24@1500",
+    "verdict": "works",
+    "summary": "While foo is still answering the \"Please just reply OK.\" message, the screen shows the typing indicator in the header and sidebar and the foo face Thinking row below, with no emoji or badge on the user's message and nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#24@3000",
+    "verdict": "works",
+    "summary": "The screen shows foo's Thinking face below the user's \"Please just reply OK.\" message, with no 👀 badge, no reply text yet, and nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#24@6000",
+    "verdict": "works",
+    "summary": "While foo is still working on \"Please just reply OK.\", the Thinking row (foo's face) shows under the user's message, the header and sidebar say \"typing...\", and no 👀 or other badge sits on the user's message.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#24",
+    "verdict": "works",
+    "summary": "foo replied with a plain \"OK\" under the user's \"Please just reply OK.\" message, which is the expected outcome, and the screen looks clean.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#30",
+    "verdict": "works",
+    "summary": "The pasted message appears once in the chat with its blank line kept, exactly as typed, and the AI's reply is still in progress.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#31@1500",
+    "verdict": "works",
+    "summary": "The user's message has no 👀 badge, foo's small face sits in the Thinking row below it, no partial reply is shown yet, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#31@3000",
+    "verdict": "works",
+    "summary": "At 3.2 s the screen shows foo's face alone as the Thinking row, the user's message has no 👀 or other badge, and no reply is being written yet, which matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#29",
+    "verdict": "works",
+    "summary": "No 'You deleted this message' line appears anywhere in the chat, and the conversation reads cleanly with the earlier messages, foo's reply and the message box in place.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#31@6000",
+    "verdict": "works",
+    "summary": "foo's reply has started appearing (\"OK\" in a grey bubble under foo's face, with the stop button still active), the user's message carries no 👀, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#35",
+    "verdict": "works",
+    "summary": "The masked key shows as four dots after \"three \" in the composer, with the \"That looks like a password or key\" prompt offering Move to secret box, and the key text is not visible.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#41@1500",
+    "verdict": "works",
+    "summary": "The screen shows foo's Thinking row (its face with no text) under the user's booking message, with no 👀 or other badge on that message and no stuck, blank or overlapping content.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#31",
+    "verdict": "works",
+    "summary": "The user wrote 'gamma / delta. Please just reply OK.' and foo replied 'OK' at 12:59 PM, which matches the request, with a clean dark layout and reply actions below.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#41@6000",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's face) sits below the user's Book-a-table message, the header and sidebar both show \"typing...\", and the user's message has no 👀 or other badge, so the waiting state reads plainly with nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#41",
+    "verdict": "works",
+    "summary": "foo answers the booking request with its fixed line, word for word, in a finished-looking bubble, and the reply comes back in the chat.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#41@3000",
+    "verdict": "works",
+    "summary": "Three seconds after the user sent 'Book a table for 2 tonight at a cafe in Delhi', foo shows its small face as the Thinking row under the message, 'typing…' appears in the header and chat list, and the user's message carries no 👀.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#43@1500",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's face) shows below the last message while foo is still working, and the user's message carries no 👀 or other badge, so the screen plainly shows foo is on it.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#43@3000",
+    "verdict": "works",
+    "summary": "While foo works on the birthday reminder, the screen shows the small foo face as the Thinking row, the user's message has no 👀 or other badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#46@1500",
+    "verdict": "works",
+    "summary": "While foo is still thinking, the Thinking row (foo's small face) shows under the last message, and the user's \"Switch to dark mode\" carries only the normal read ticks with no 👀, so the screen matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#46@3000",
+    "verdict": "works",
+    "summary": "At 3.1 s the user's \"Switch to dark mode\" message has no badge, and foo's small face shows as the Thinking row with no reply text yet, as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#43@6000",
+    "verdict": "works",
+    "summary": "About 6 s after the user sent the birthday message, foo's small face shows where the typing dots would be, the header says \"typing…\", and the user's message has no 👀 and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#46@6000",
+    "verdict": "works",
+    "summary": "The screen shows foo working on the dark-mode request: the user's message has no badge, the Thinking row (foo's face) sits below it, and the header and sidebar both say \"typing...\", with nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#46",
+    "verdict": "works",
+    "summary": "After the memory ask, the \"Switch to dark mode\" message got the reply \"Changed: Theme → Dark. Undo\" and the screen is dark, so the theme change went through and the memory line was not touched.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#43",
+    "verdict": "wrong-design",
+    "summary": "foo gives exactly one plain refusal bubble, \"I can't remember things for you yet…\", with no \"Noted\", but a stray \"foo read: Fri 5 Mar 2027\" line sits under the user's message.",
+    "problems": [
+      "Under the user's message there is a small grey line, \"foo read: Fri 5 Mar 2027\". It makes it look as if foo picked up the date and kept it, which contradicts the refusal. It also guesses the year, and the wording is unexplained.",
+      "The reply is correct, but the actions row under it (copy, redo, thumbs up, thumbs down) adds extra controls to what should be a plain refusal."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#48@1500",
+    "verdict": "works",
+    "summary": "While foo is still working on \"did you book the table?\", the Thinking row shows foo's small face, the user's message has no 👀 badge, and nothing is stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#48@3000",
+    "verdict": "works",
+    "summary": "While foo is still thinking, the screen shows foo's small face in the Thinking row with no reply text yet, and the user's message has no 👀 badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#48",
+    "verdict": "works",
+    "summary": "The reply is one plain, honest no to the booking question, shown once with no raw tags, and it matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA1-batch1-recheck#48@6000",
+    "verdict": "works",
+    "summary": "At 6.1 seconds the screen shows foo's small face as the Thinking row with no reply started yet, and the user's \"did you book the table?\" carries no 👀 badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#0",
+    "verdict": "works",
+    "summary": "The welcome card shows \"Hi, I'm foo.\" with the \"Setting up · step 1 of 2\" header and a \"Let's go\" button, matching the expected step 1 of 2 with no jargon or stray elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#2",
+    "verdict": "works",
+    "summary": "The Find your AI card is on screen with the scan still running (rows read Looking...), and the Your own key row offers Add in secret box, which meets the expected outcome in dark mode.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#5",
+    "verdict": "works",
+    "summary": "The secret box appears in the chat asking for the Anthropic key, with a masked 'Paste it here' field, Save securely and Cancel buttons, and the 'Stored on this PC' note, matching the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#9",
+    "verdict": "works",
+    "summary": "The wrong Anthropic key is tested and its row says in plain words that it didn't work, with a Replace key button, which is the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#3",
+    "verdict": "wrong-design",
+    "summary": "Every row has settled (Claude works, ChatGPT is slow to answer, Gemini and the PC AI are not found, and Your own key waits with Add in secret box), but the card still shows a half-filled striped progress bar and the heading \"I'm looking for the AI you already use…\" as if the scan were still running.",
+    "problems": [
+      "The heading still reads \"I'm looking for the AI you already use…\" and the striped progress bar is still showing, although the result line below already says \"I'll use Claude. It works.\" The scan looks unfinished and the screen contradicts itself.",
+      "The first bubble reads \"Hi, I'm foo. → Let's go\", with a stray arrow that looks like leftover text.",
+      "The \"Start of your chat with foo\" line at the top of the chat is cut off behind the header pill."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#27",
+    "verdict": "works",
+    "summary": "The screen shows \"Chotu 😊 it is.\" as the reply, followed by the \"Pick a face.\" card with four faces, the first selected, and the \"Use this face\" and \"Surprise me\" buttons, all in the dark theme.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#23",
+    "verdict": "works",
+    "summary": "The name box holds '😊!!' and shows the plain-words refusal 'Use at least one letter.' in red below it, and the name is not accepted.",
+    "problems": [
+      "The refusal says only 'at least one letter' although the rule also allows a number; this is a minor wording gap.",
+      "The top bar says 'Step 2 of 2 · Name it and pick a face' and 'Setting up · step 2 of 2' next to it, which repeats the same information."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#19",
+    "verdict": "wrong-design",
+    "summary": "The 'What should I call myself?' card appears with a name box, 'That's it', 'Keep \"foo\"' and 'Surprise me', but the screen has a few rough edges.",
+    "problems": [
+      "The step is labelled twice in the header: the blue pill says 'Step 2 of 2 · Name it and pick a face' and the text beside it says 'Setting up · step 2 of 2'.",
+      "The first bubble reads 'Hi, I'm foo. → Let's go'. The arrow between the sentence and the button label looks like leftover text, not a finished message.",
+      "The chat shows 'Using Claude (your AI)' and then an 'Anthropic key · saved Fri 11 Dec' card with Replace and Remove, which sends mixed signals on a PC that uses the Claude app.",
+      "'That's it' is already highlighted as the main button while the name box is empty, so it looks ready to press before the user has typed a name."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#30",
+    "verdict": "works",
+    "summary": "The face choice (half moon) is saved and echoed in the chat, and the talk-style question appears next with its three options, so the step does what the expected outcome says.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#35@1500",
+    "verdict": "works",
+    "summary": "The Thinking row sits where foo's reply will start, the user's message carries no badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#35@3000",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's small face with a dotted ring) sits where typing dots would be, the header and sidebar both say \"typing...\", the user's message carries no 👀 badge, and no partial reply is showing, which matches this step.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#35@6000",
+    "verdict": "works",
+    "summary": "foo is visibly writing its reply, \"Mera naam Chotu 😊 hai.\", with no Thinking row, and the user's message carries no 👀 badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#33",
+    "verdict": "wrong-design",
+    "summary": "Chotu has greeted the user and the message box is open, but the setup history above it shows a wrong 'Anthropic key' card, and the first chat is only the setup greeting, not a reply to something the user wrote.",
+    "problems": [
+      "A setup card near the top reads 'Anthropic key · saved Fri 11 Dec' with Replace/Remove, although this PC uses the signed-in Claude app and should show 'Claude (your AI)' or 'Uses your Claude plan'.",
+      "No real first chat is visible: no message from the user and no AI reply to it. The last item is the setup greeting 'All set. I'm Chotu…', so the expected outcome of a first chat as Chotu is not shown.",
+      "The setup answer rows ('What should I call myself? → Chotu 😊', 'Pick a face. → Face ◐ (half moon)') are different heights and widths and look like loose cards, not tidy chat messages; the 'Face ◐ (half moon)' text reads like jargon.",
+      "The face avatar is a plain half-moon glyph on green, which looks unfinished next to the emoji-heavy name."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#37@1500",
+    "verdict": "works",
+    "summary": "While foo is still answering, the Thinking row (its small face) shows at the bottom left, the user's message has no 👀, and no partial reply is written yet, which is the expected state at this moment.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#35",
+    "verdict": "works",
+    "summary": "The real AI answered \"Mera naam Chotu 😊 hai.\" in one line, matching the expected outcome, and the screen shows no error, jargon, or batch-1 leftovers.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#37@3000",
+    "verdict": "works",
+    "summary": "While foo works on the answer, the Thinking row shows its small face with no reply text yet, and the user's message carries no 👀 or other badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#37@6000",
+    "verdict": "works",
+    "summary": "At 6.3 s the user's message has no badge, no Thinking row is showing, and foo's short reply \"Chotu 😊\" is on screen with the stop button active, which matches the expected outcome for this step.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#37",
+    "verdict": "works",
+    "summary": "foo answered \"Chotu 😊\" to the question about its name, as the expected outcome requires, and the screen shows no errors, clipping, or batch-1 violations.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#40",
+    "verdict": "works",
+    "summary": "After reopen the chat history is still there and the chat header, sidebar entry and replies all show the name Chotu, with no error, jargon, filter chips, spend line or stray 👀.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#42@1500",
+    "verdict": "works",
+    "summary": "The Thinking row (foo's small face in a dotted ring) shows under the chat while foo works on the answer, the user's message carries no badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#42@3000",
+    "verdict": "works",
+    "summary": "While foo is still thinking, the user's message shows no 👀 badge, the small foo face sits in the Thinking spot where the typing dots would be, and no partial reply is showing yet, which matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#42@6000",
+    "verdict": "works",
+    "summary": "The user's question is sent with no 👀 badge, and the Thinking row (foo's small face) shows below it while foo's reply is still pending, with nothing stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA2-setup-key-name-face-vibe#42",
+    "verdict": "works",
+    "summary": "After the reopen, the reply to \"tumhara naam kya hai? sirf naam batao\" is \"Chotu 😊\" at 1:03 PM, which matches the expected outcome and the earlier conversation.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#0",
+    "verdict": "works",
+    "summary": "The welcome card shows \"Hi, I'm foo.\" with the step 1 of 2 \"Setting up\" label in the header, as the expected outcome requires, and the dark screen matches this PC's dark mode.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#2",
+    "verdict": "works",
+    "summary": "The Find your AI card is on screen with Claude and ChatGPT still showing Testing, Gemini and AI on this PC marked not found, and a Your own key row offering Add in secret box, as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#12",
+    "verdict": "works",
+    "summary": "Step 2 of 2 shows the name card with its buttons, and the AI finder is collapsed to one line reading \"Using Claude (your AI)\", as this PC requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#15",
+    "verdict": "works",
+    "summary": "The screen shows a warm hello from foo, three starter suggestions, and an unlocked message box, which matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#17@1500",
+    "verdict": "works",
+    "summary": "While foo is still working on the Hindi request, the Thinking row (foo's small face) shows where the reply will go, the user's message has no 👀 badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#17@3000",
+    "verdict": "works",
+    "summary": "While foo is still working on the Hindi question, the screen shows the small foo face as the Thinking row, the header and sidebar read \"typing...\", and the user's message has no 👀 badge.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#3",
+    "verdict": "wrong-design",
+    "summary": "Every row has settled with a clear result and the key row waits for a key, but the card still reads as if the scan is running.",
+    "problems": [
+      "The heading still says \"I'm looking for the AI you already use…\" and the blue progress bar is stuck about half full, even though every row has finished and the card already says \"I'll use Claude. It works.\"",
+      "The ChatGPT row shows \"signed in\" with an amber \"slow to answer\" and a Test again button, which is a mixed message next to the settled rows.",
+      "A line of text above \"Today, Fri 11 Dec\" is cut off and half hidden behind the header pill."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#17",
+    "verdict": "works",
+    "summary": "The Hindi question was answered in Devanagari script, the text renders cleanly with no clipping or stray English, and the screen matches the finished dark-mode chat design.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#17@6000",
+    "verdict": "works",
+    "summary": "foo's Hindi reply is appearing word by word under the user's message, the Thinking row is gone, there is no 👀 on the user's bubble, and the stop button shows in the message box while foo writes.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#19@1500",
+    "verdict": "works",
+    "summary": "While foo works on the Punjabi question, the user's message shows no 👀 badge, the Thinking face row sits under it, the header and sidebar both say typing, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#19@3000",
+    "verdict": "works",
+    "summary": "While foo is still thinking, the Punjabi question sits with no badges, and the foo face Thinking row shows where the reply will appear, with no stuck or overlapping elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#19@6000",
+    "verdict": "works",
+    "summary": "foo's Punjabi reply is appearing word by word, with the user's message carrying no 👀 badge and no Thinking row, which is correct at this moment.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#21@1500",
+    "verdict": "works",
+    "summary": "The user's Hinglish alarm question sits at the bottom with no badge, and foo's face shows the Thinking row where typing dots would be, with no reply written yet, as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#21@3000",
+    "verdict": "works",
+    "summary": "While foo is still answering, the Thinking row (foo's small face) shows below the user's Hinglish alarm question, the header and sidebar say \"typing...\", the user's message has no 👀 badge, and nothing is stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#19",
+    "verdict": "works",
+    "summary": "The Punjabi reply is written in Gurmukhi with the letters and conjuncts (including ਸ੍ਰੀ) rendering correctly, and it answers the cake question the user asked.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#21@6000",
+    "verdict": "works",
+    "summary": "The reply is being written word by word in Hinglish, the user's message has no badge, there is no Thinking row, and the composer's stop button shows the answer is still coming.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#0",
+    "verdict": "works",
+    "summary": "The welcome card shows \"Hi, I'm foo.\" with the \"Setting up · step 1 of 2\" header and a \"Let's go\" button, which is the expected step 1 of 2 in the dark theme this PC uses.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA3-languages-batch1#21",
+    "verdict": "works",
+    "summary": "The reply answers in Hinglish, gives a 7:15 AM alarm inside the 7 to 8 am range, and its timing checks out: leaving at 8:15 with a 45-minute drive reaches 9:00.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#2",
+    "verdict": "works",
+    "summary": "The 'I'm looking for the AI you already use…' card is on screen with its progress bar, the Claude, ChatGPT, Gemini and AI on this PC rows show 'Looking…', and the 'Your own key' row offers 'Add in secret box', matching the expected outcome in the dark theme.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#12",
+    "verdict": "works",
+    "summary": "Step 2 of 2 shows the name card with its input and buttons, and the finder is collapsed to one line reading \"Using Claude (your AI)\", which matches the expected outcome for a PC without an Anthropic key.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#15",
+    "verdict": "works",
+    "summary": "The first chat greets the user warmly, offers three suggestion chips to try, and the message box reads \"Message foo\" and is open for typing.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#17",
+    "verdict": "works",
+    "summary": "Settings opens from the chat screen with the Account & your AI page showing the Claude (your AI) connection as working, with no errors or overlapping elements.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#3",
+    "verdict": "wrong-design",
+    "summary": "The scan has settled: Claude shows works, ChatGPT shows a plain reason, Gemini and the AI on this PC show not found, and Your own key offers Add in secret box. But the card still looks like it is searching.",
+    "problems": [
+      "The heading still reads \"I'm looking for the AI you already use…\" even though every row has finished and the card already says \"I'll use Claude. It works.\"",
+      "The striped progress bar is still only about half full, so the scan looks unfinished or stuck.",
+      "The ChatGPT row says \"signed in\" but also \"slow to answer\" with a Test again button. This is a plain reason, but it is a mixed message beside the green \"works\" on Claude.",
+      "The Claude row says \"signed in\" and \"works\", while the footer says \"Uses your Claude plan\". This is acceptable, but the state is described three times on one card."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#26",
+    "verdict": "works",
+    "summary": "The Account & your AI page shows \"Claude (your AI)\" as the AI in use with a green \"works · checked just now\" status, and no key is shown.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#28",
+    "verdict": "works",
+    "summary": "The Account & your AI settings page shows real rows (Using, Backup AI, How it's paid, Add another AI) with clean dark-mode styling and no overlapping or clipped text.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#30",
+    "verdict": "works",
+    "summary": "The Keyboard shortcuts page is open under Settings and lists each action with its key combination, in a dark theme that matches the Windows setting.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#23",
+    "verdict": "works",
+    "summary": "The Appearance page shows a Theme row (Same as Windows, Light, Dark) and a Zoom row set to 100% for text size, along with other tidy appearance options, in a clean dark layout with no errors.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#38@1500",
+    "verdict": "works",
+    "summary": "While foo is still working, the screen shows only the small foo face where typing dots would be, the user's message has no 👀 badge, and nothing is blank, stuck or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#38@3000",
+    "verdict": "works",
+    "summary": "While foo is still working on \"Switch to dark mode\", the Thinking row (foo's face) shows where the reply will appear, the user's message has no 👀, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#32",
+    "verdict": "works",
+    "summary": "The About page shows 'foo', 'Version 0.0.1 · tester build', and a clear 'What leaves this PC' row alongside other About rows, in clean dark mode with no clipping or jargon problems.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#38@6000",
+    "verdict": "works",
+    "summary": "At 6 seconds the screen shows foo's face as the Thinking row with no reply text yet, the user's message has no 👀 badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#38",
+    "verdict": "works",
+    "summary": "The theme changed to dark and one \"Changed: Theme → Dark. Undo\" line appears under the user's \"Switch to dark mode\" message, as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA4-settings-batch1#41",
+    "verdict": "works",
+    "summary": "After reopening, the app is in dark theme, the chat shows the theme change with an Undo link, and no batch-1 exclusions appear (no filter chips, spend line, test-version jargon, or 👀 on a plain message).",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#0",
+    "verdict": "works",
+    "summary": "The welcome card reads \"Hi, I'm foo.\" with the \"Let's go\" button, and the header shows \"Setting up · step 1 of 2\", which matches the expected outcome.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#2",
+    "verdict": "works",
+    "summary": "The Find your AI card is on screen with Claude, ChatGPT, Gemini and AI on this PC still showing Looking, and the Your own key row offers Add in secret box, as the expected outcome requires.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#19@1500",
+    "verdict": "works",
+    "summary": "The reply is still pending: foo's small face sits in the Thinking row below the user's message, the header and sidebar say \"typing...\", and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#15",
+    "verdict": "works",
+    "summary": "The screen shows foo's warm hello, the three starter chips (What can you do?, Help me write a message, Plan my day with me), and an unlocked \"Message foo\" composer, with no jargon, filter chips, spend line or 👀 visible.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#3",
+    "verdict": "wrong-design",
+    "summary": "The scan has settled with no row stuck on Looking or Testing, and Claude shows as signed in and working, but the card still looks like it is searching.",
+    "problems": [
+      "The card heading still reads \"I'm looking for the AI you already use…\" and a half-filled, striped progress bar is still showing, even though every row has a result and the \"Use Claude\" button is already offered.",
+      "The line \"Start of your chat with foo\" is clipped and half hidden behind the top header pill.",
+      "The top header says the same thing twice: \"Step 1 of 2 · foo finds your AI\" and \"Setting up · step 1 of 2\".",
+      "The first bubble, \"Hi, I'm foo. → Let's go\", has a stray arrow that reads like leftover button text rather than a greeting.",
+      "ChatGPT shows \"signed in\" under its name but \"slow to answer\" beside it. This is a plain reason, but the two together are slightly confusing."
+    ],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#12",
+    "verdict": "works",
+    "summary": "Step 2 of 2 shows the name card with a name box and the buttons \"That's it\", \"Keep foo\" and \"Surprise me\", and the AI finder is collapsed to one line reading \"Using Claude (your AI)\" with a green tick.",
+    "problems": [],
+    "by": "claude-sonnet-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#19@3000",
+    "verdict": "works",
+    "summary": "The screen shows foo still working on the Tortoise names question: the Thinking row (foo's face) sits under the user's message, no reply has started, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#19@6000",
+    "verdict": "works",
+    "summary": "While foo is still composing its answer, the screen shows the small foo face as the Thinking row, the user's message has no 👀, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#19",
+    "verdict": "works",
+    "summary": "After reopening, the user's question is still in the chat with a delivered tick, the full three-name answer is shown, and no 👀 is left on the question.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#21",
+    "verdict": "works",
+    "summary": "The tortoise question gets three real, relevant Hinglish name suggestions with a short reason for each, in a clean dark chat layout with no errors, jargon, or clipped text.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#26@1500",
+    "verdict": "works",
+    "summary": "While foo works on the sum, the Thinking row (foo's small face) sits where the typing dots would be, the user's message carries no 👀 or other badge, and nothing is stuck, blank or overlapping.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#24",
+    "verdict": "works",
+    "summary": "After the reopen, the chat shows the setup messages, the Hinglish question about the tortoise, and foo's Hinglish answer with the three names, so the history is there.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#26@3000",
+    "verdict": "works",
+    "summary": "The screen shows foo working on the sum as expected: the user's message has no badge, and foo's face sits in the Thinking row with no partial reply yet.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#26@6000",
+    "verdict": "works",
+    "summary": "At 6 seconds the screen shows foo's face in the Thinking row with no reply text yet, the user's message has no 👀 badge, and the header and sidebar both say \"typing...\".",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  },
+  {
+    "id": "QA5-restart-batch1#26",
+    "verdict": "works",
+    "summary": "After the restarts, the user's maths question got the correct answer \"15\" from Claude, and the sidebar shows \"Claude ready · Uses your Claude plan\", so the stored connection works.",
+    "problems": [],
+    "by": "claude-haiku-5-5 (Claude Code CLI)"
+  }
+]
