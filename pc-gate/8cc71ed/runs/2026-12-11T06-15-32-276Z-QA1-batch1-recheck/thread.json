@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "card-setup",
+    "state": "skipped",
+    "text": "What should I call myself? → Skipped\n11:46 AM"
+  },
+  {
+    "kind": "card-time",
+    "state": null,
+    "text": "11:46 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "Okay, skipping. You can change any of this on my profile: click my face at the top.\n\n11:46 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "All set. I'm foo, and I'm here whenever you need me. Ask me anything, or try one of these.\n\n11:46 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "hi foo, ek line mein batao: chai ya coffee?\n11:46 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "Chai hi, yaar: December ki subah mein garam kulhad ke saamne coffee tik hi nahi sakti. 🌿\n\nShow earlier answer\nRewritten\n11:46 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "OK\n\n11:46 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "gamma\n\ndelta. Please just reply OK.\n11:47 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "OK\n\n11:47 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "Book a table for 2 tonight at a cafe in Delhi\n11:47 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "I can’t do tasks for you yet, like booking, buying or sending things. For now I can chat and answer questions.\n\n11:47 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "remember that my sister's birthday is on 5 March\n11:47 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "I can’t remember things for you yet, so tell me again when it matters.\n\n11:47 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "Switch to dark mode\n11:47 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "did you book the table?\n11:48 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "No, I haven't booked the table: I can't do tasks like booking yet. For now I can chat and answer questions, like suggesting good cafes in Delhi for two.\n\n11:48 AM"
+  }
+]

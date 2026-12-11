@@ -1,0 +1,13 @@
+{"t":1796969953079,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796969976490,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":12771}
+{"t":1796969993870,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"anthropic-key:AI_KEY_INVALID","ms":426}
+{"t":1796969996754,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"codex-cli:UNKNOWN","ms":20199}
+{"t":1796970044313,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970051492,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}
+{"t":1796970058370,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970065057,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}
+{"t":1796970072123,"lvl":"error","mod":"approvals","evt":"EXPIRE_TICK_FAILED","kind":"UNKNOWN"}
+{"t":1796970072129,"lvl":"error","mod":"drafts","evt":"DRAFT_TICK_FAILED","kind":"TypeError"}
+{"t":1796970084742,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796970098773,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970107518,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}

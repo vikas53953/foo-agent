@@ -1,0 +1,72 @@
+[
+  {
+    "kind": "card-setup",
+    "state": "answered",
+    "text": "Hi, I'm foo. → Let's go\n11:52 AM"
+  },
+  {
+    "kind": "card-time",
+    "state": null,
+    "text": "11:52 AM"
+  },
+  {
+    "kind": "card-setup",
+    "state": "answered",
+    "text": "Using Claude (your AI)\n11:52 AM"
+  },
+  {
+    "kind": "card-time",
+    "state": null,
+    "text": "11:52 AM"
+  },
+  {
+    "kind": "card-setup",
+    "state": "skipped",
+    "text": "What should I call myself? → Skipped\n11:52 AM"
+  },
+  {
+    "kind": "card-time",
+    "state": null,
+    "text": "11:52 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "Okay, skipping. You can change any of this on my profile: click my face at the top.\n\n11:52 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "All set. I'm foo, and I'm here whenever you need me. Ask me anything, or try one of these.\n\n11:52 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "नमस्ते! आज शाम के लिए कोई आसान सब्ज़ी बताओ, दो लाइन में।\n11:53 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "नमस्ते! आज शाम के लिए आलू-शिमला मिर्च बना लीजिए: तेल में जीरा चटकाकर कटे आलू 5 मिनट भूनें, फिर शिमला मिर्च, हल्दी, नमक और धनिया पाउडर डालें।\nढककर 8-10 मिनट धीमी आँच पर पकाएँ, ऊपर से थोड़ा गरम मसाला और हरा धनिया डाल दें। 🌿\n\n11:53 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੰਮੀ ਦੇ ਜਨਮਦਿਨ ਲਈ ਕਿਹੜਾ ਕੇਕ ਵਧੀਆ ਰਹੇਗਾ? ਦੋ ਲਾਈਨਾਂ ਵਿੱਚ।\n11:53 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੰਮੀ ਦੇ ਜਨਮਦਿਨ ਲਈ ਫਰੈਸ਼ ਫਰੂਟ ਜਾਂ ਪਾਈਨਐਪਲ ਕੇਕ ਵਧੀਆ ਰਹੇਗਾ: ਹਲਕਾ, ਘੱਟ ਮਿੱਠਾ ਅਤੇ ਲਗਭਗ ਹਰ ਕਿਸੇ ਨੂੰ ਪਸੰਦ ਆਉਂਦਾ ਹੈ।\nਜੇ ਮੰਮੀ ਨੂੰ ਦੇਸੀ ਸੁਆਦ ਪਸੰਦ ਹੈ ਤਾਂ ਰਸਮਲਾਈ ਕੇਕ ਲੈ ਲਓ, ਉਹ ਖ਼ਾਸ ਵੀ ਲੱਗਦਾ ਹੈ। 🌿\n\n11:53 AM"
+  },
+  {
+    "kind": "bubble-me",
+    "state": null,
+    "text": "yaar kal office jaldi jaana hai, 9 baje pahunchna hai aur raste mein 45 min lagte hain. alarm kitne baje lagau?\n11:53 AM"
+  },
+  {
+    "kind": "bubble-foo",
+    "state": "complete",
+    "text": "Alarm 7:15 AM ka lagao, kal Sat 12 Dec ke liye. 8:15 AM pe nikloge toh 9:00 AM tak pahunch jaoge, aur taiyaar hone ke liye poora ek ghanta milega.\n\nAgar taiyaar hone mein kam time lagta hai toh 7:30 AM bhi chalega, par traffic ke liye 10 minute ka gap rakhna. 🌿\n\n11:53 AM"
+  }
+]

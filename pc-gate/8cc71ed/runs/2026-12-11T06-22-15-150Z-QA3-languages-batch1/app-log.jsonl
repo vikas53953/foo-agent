@@ -1,0 +1,9 @@
+{"t":1796970136514,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796970152423,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":7541}
+{"t":1796970168281,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"codex-cli:UNKNOWN","ms":15835}
+{"t":1796970180237,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970190583,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}
+{"t":1796970197592,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970208827,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}
+{"t":1796970215857,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970226269,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"reply"}

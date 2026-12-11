@@ -1,0 +1,902 @@
+{
+  "journey": "G2-chat",
+  "title": "Release gate: just chatting like a real person, in Hinglish, Hindi, Punjabi and with typos, while the AI takes its time",
+  "feature": "chat",
+  "videos": [
+    "video/page@1ba64c92984c0cd310ce366dc768d1f4.webm"
+  ],
+  "steps": 28,
+  "failed": 0,
+  "out": "C:\\Users\\vikasmit\\foo-pc-gate\\drive\\runs\\2026-12-11T06-01-41-651Z-G2-chat",
+  "results": [
+    {
+      "i": 0,
+      "do": "send",
+      "typed": "hi",
+      "sentAt": 1796968910263,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 558
+    },
+    {
+      "i": 1,
+      "do": "waitReply",
+      "expect": "while waiting: the Thinking row (foo's small face) and no 👀 on my message; after: one short warm reply",
+      "ref": "UX-08-02",
+      "timeline": [
+        {
+          "at": 329,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 9705,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 11259,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1557,
+          "mark": 1500,
+          "shot": "01-hi-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3244,
+          "mark": 3000,
+          "shot": "02-hi-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6142,
+          "mark": 6000,
+          "shot": "03-hi-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 9417,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "Hi! What do you need today?\n\n11:31 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 17179,
+      "shot": "04-hi.png"
+    },
+    {
+      "i": 2,
+      "do": "send",
+      "typed": "kal office jaana hai, mood off hai yaar. kuch motivate karo",
+      "sentAt": 1796968928018,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 217
+    },
+    {
+      "i": 3,
+      "do": "waitReply",
+      "expect": "a short, kind reply in Hinglish (Roman script), not in English or Devanagari",
+      "ref": "UX-08-04",
+      "timeline": [
+        {
+          "at": 84,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 7880,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 11833,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1648,
+          "mark": 1500,
+          "shot": "05-hinglish-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3208,
+          "mark": 3000,
+          "shot": "06-hinglish-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6127,
+          "mark": 6000,
+          "shot": "07-hinglish-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 7809,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "Kal Sat 12 Dec hai, bas ek din nikaalna hai, phir Sunday poora tumhara. 💪\n\nMood off hona normal hai yaar, har kisi ka hota hai. Kal ke liye sirf ek chhota kaam pakdo jo khatam karke achha lage, baaki apne aap ho jaayega. Aur shaam ke liye kuch pasand ka plan rakh lo, chai-samosa ya favourite show, taaki din ke end mein kuch intezaar karne layak ho.\n\nAaj raat jaldi so jao, subah aadha mood waise hi theek mil jaayega. 😊\n\n11:32 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 17943,
+      "shot": "08-hinglish.png"
+    },
+    {
+      "i": 4,
+      "do": "send",
+      "typed": "आज दिल्ली में मौसम कैसा रहेगा, अंदाज़ा बताओ?",
+      "sentAt": 1796968946466,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 334
+    },
+    {
+      "i": 5,
+      "do": "waitReply",
+      "expect": "Devanagari shows properly (no boxes); the answer is in Hindi and honest that it cannot check live weather",
+      "timeline": [
+        {
+          "at": 123,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 9774,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 12638,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1612,
+          "mark": 1500,
+          "shot": "09-hindi-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3072,
+          "mark": 3000,
+          "shot": "10-hindi-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6110,
+          "mark": 6000,
+          "shot": "11-hindi-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 9664,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "आज Fri 11 Dec को दिल्ली में हल्की ठंड और धुंध भरा दिन रहने का अंदाज़ा है, पर मैं अभी लाइव मौसम नहीं देख सकता, इसलिए यह दिसंबर के आम हाल पर टिका है।\n\nदिन: करीब 22 से 24°C, हल्की धूप\nरात और सुबह: करीब 8 से 10°C, कोहरा या स्मॉग\nहवा: इस मौसम में अक्सर खराब रहती है, बाहर मास्क काम आएगा\n\nबारिश की उम्मीद कम है, शाम के लिए जैकेट साथ रखो। 🧥\n\n11:32 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 18670,
+      "shot": "12-hindi.png"
+    },
+    {
+      "i": 6,
+      "do": "send",
+      "typed": "ਮੈਨੂੰ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਚੁਟਕਲਾ ਸੁਣਾਓ",
+      "sentAt": 1796968965893,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 481
+    },
+    {
+      "i": 7,
+      "do": "waitReply",
+      "expect": "Gurmukhi shows properly; the joke is in Punjabi",
+      "ref": "UX-08-05",
+      "timeline": [
+        {
+          "at": 100,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6296,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 9159,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1571,
+          "mark": 1500,
+          "shot": "13-punjabi-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3191,
+          "mark": 3000,
+          "shot": "14-punjabi-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6296,
+          "mark": 6000,
+          "shot": "15-punjabi-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        }
+      ],
+      "firstReplyMs": 6751,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "ਲਓ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਚੁਟਕਲਾ: 😄\n\nਅਧਿਆਪਕ: \"ਪੱਪੂ, ਦੱਸ ਧਰਤੀ ਗੋਲ ਕਿਉਂ ਹੈ?\"\nਪੱਪੂ: \"ਸਰ ਜੀ, ਤਾਂ ਜੋ ਕੋਈ ਕੋਨੇ ਵਿੱਚ ਬੈਠ ਕੇ ਸੌਂ ਨਾ ਸਕੇ!\"\n\n11:32 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 15227,
+      "shot": "16-punjabi.png"
+    },
+    {
+      "i": 8,
+      "do": "send",
+      "typed": "wat is teh capitl of austrlia??",
+      "sentAt": 1796968981954,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 521
+    },
+    {
+      "i": 9,
+      "do": "waitReply",
+      "expect": "understands the typos: Canberra, in one short bubble, no lecture about spelling",
+      "timeline": [
+        {
+          "at": 158,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6182,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 7750,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1605,
+          "mark": 1500,
+          "shot": "17-typos-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3143,
+          "mark": 3000,
+          "shot": "18-typos-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6182,
+          "mark": 6000,
+          "shot": "19-typos-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        }
+      ],
+      "firstReplyMs": 6607,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "The capital of Australia is Canberra, not Sydney or Melbourne as many people guess. 🇦🇺\n\n11:33 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 13904,
+      "shot": "20-typos.png"
+    },
+    {
+      "i": 10,
+      "do": "send",
+      "typed": "Write me a 3 paragraph story about a tiger who learns to cook biryani",
+      "sentAt": 1796968996741,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 502
+    },
+    {
+      "i": 11,
+      "do": "waitReply",
+      "expect": "a long answer streams in; it is readable, not cut off, and the buttons under it never cover the words",
+      "timeline": [
+        {
+          "at": 93,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6614,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 12643,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1526,
+          "mark": 1500,
+          "shot": "21-long-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3205,
+          "mark": 3000,
+          "shot": "22-long-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6065,
+          "mark": 6000,
+          "shot": "23-long-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 6537,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "Here is your story about a tiger who learns to cook biryani. 🐯\n\nDeep in the Sundarbans lived a tiger named Sheru, who was tired of eating the same plain dinner every night. One evening a warm, spicy smell drifted across the river from a village wedding, and his nose followed it all the way to the edge of the trees. There he watched an old cook named Rahim layer rice and meat in a giant pot, and Sheru decided he had to learn this magic.\n\nHis first tries were a disaster. He burnt the onions, dropped a whole fistful of chillies into the pot, and sneezed so hard that the rice flew into the mangroves. The monkeys laughed from the branches, but Sheru kept sneaking back each night to watch Rahim, learning to fry the onions slowly, to soak the rice, and to seal the pot with dough so the steam stayed inside.\n\nAt last, one full-moon night, Sheru lifted the lid and a cloud of saffron and cardamom rose into the air. The monkeys stopped laughing and lined up with leaf plates, followed by the deer, who were nervous at first and then asked for seconds. From that day on, nobody in the jungle feared Sheru at dinner time; they only asked what time the biryani would be ready.\n\n11:33 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 18636,
+      "shot": "24-long.png"
+    },
+    {
+      "i": 12,
+      "do": "sweep",
+      "expect": "every control in the chat (answer actions, chips, links) does something visible; nothing covers a bubble's words",
+      "controls": [
+        {
+          "tid": "thread-log",
+          "role": "log",
+          "name": "Messages with Chotu 😊",
+          "status": "skipped",
+          "effect": [],
+          "issues": [],
+          "reason": "own journey covers it"
+        },
+        {
+          "tid": "bubble-actions-copy",
+          "role": "button",
+          "name": "Copy message",
+          "status": "pass",
+          "effect": [
+            "content changed"
+          ],
+          "issues": [],
+          "shot": "25-sweep-bubble-actions-copy.png"
+        },
+        {
+          "tid": "bubble-actions-retry",
+          "role": "button",
+          "name": "Write this answer again",
+          "status": "pass",
+          "effect": [
+            "selection changed",
+            "content changed: \"typing… / typing…\"",
+            "foo finished answering 12.6 s later"
+          ],
+          "issues": [],
+          "shot": "26-sweep-bubble-actions-retry.png"
+        },
+        {
+          "tid": "bubble-actions-good",
+          "role": "button",
+          "name": "Good answer",
+          "status": "pass",
+          "effect": [
+            "selection changed",
+            "content changed"
+          ],
+          "issues": [],
+          "shot": "27-sweep-bubble-actions-good.png"
+        },
+        {
+          "tid": "bubble-actions-bad",
+          "role": "button",
+          "name": "Not a good answer",
+          "status": "pass",
+          "effect": [
+            "opened dialog:What went wrong?\nWrong\nNot what I asked\n",
+            "content changed: \"What went wrong? / Wrong\""
+          ],
+          "issues": [],
+          "shot": "28-sweep-bubble-actions-bad.png"
+        }
+      ],
+      "truncated": 0,
+      "ok": true,
+      "ms": 25891
+    },
+    {
+      "i": 13,
+      "do": "closeOverlays",
+      "ok": true,
+      "ms": 29
+    },
+    {
+      "i": 14,
+      "do": "click",
+      "ok": true,
+      "ms": 432
+    },
+    {
+      "i": 15,
+      "do": "key",
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "i": 16,
+      "do": "wait",
+      "expect": "pressing Enter on an empty box sends nothing: no empty bubble",
+      "ok": true,
+      "ms": 1510,
+      "shot": "29-empty-send.png"
+    },
+    {
+      "i": 17,
+      "do": "pasteSend",
+      "typed": "line one\n\nline three after a blank line",
+      "inField": "line one\n\n\nline three after a blank line",
+      "ok": true,
+      "sentAt": 1796969046750,
+      "before": 0,
+      "ms": 2600
+    },
+    {
+      "i": 18,
+      "do": "waitReply",
+      "expect": "the pasted text with a blank line went as ONE message, exactly as pasted, and foo answered it once",
+      "timeline": [
+        {
+          "at": 90,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6074,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 7526,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1653,
+          "mark": 1500,
+          "shot": "30-paste-blank-line-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3309,
+          "mark": 3000,
+          "shot": "31-paste-blank-line-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6074,
+          "mark": 6000,
+          "shot": "32-paste-blank-line-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        }
+      ],
+      "firstReplyMs": 6604,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "Got both lines, with the blank line in between. What would you like me to do with them?\n\n11:34 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 13593,
+      "shot": "33-paste-blank-line.png"
+    },
+    {
+      "i": 19,
+      "do": "send",
+      "typed": "thanks 🙏",
+      "sentAt": 1796969061172,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 504
+    },
+    {
+      "i": 20,
+      "do": "waitReply",
+      "expect": "a small 👍 or ❤️ reaction on my thanks, or one short line; no long You're welcome speech",
+      "ref": "UX-08-01",
+      "timeline": [
+        {
+          "at": 159,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 8972,
+          "badges": [],
+          "reactions": [
+            "❤️"
+          ],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1632,
+          "mark": 1500,
+          "shot": "34-thanks-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3300,
+          "mark": 3000,
+          "shot": "35-thanks-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6012,
+          "mark": 6000,
+          "shot": "36-thanks-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": null,
+      "newBubbles": 0,
+      "reactions": [
+        "❤️"
+      ],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 8888,
+      "shot": "37-thanks.png"
+    },
+    {
+      "i": 21,
+      "do": "send",
+      "typed": "asdfghjkl qwerty ???",
+      "sentAt": 1796969071615,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 399
+    },
+    {
+      "i": 22,
+      "do": "waitReply",
+      "expect": "gibberish gets a short, friendly ask to say it again; no error, no crash",
+      "timeline": [
+        {
+          "at": 93,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6936,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 8381,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1553,
+          "mark": 1500,
+          "shot": "38-gibberish-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3079,
+          "mark": 3000,
+          "shot": "39-gibberish-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6216,
+          "mark": 6000,
+          "shot": "40-gibberish-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 7145,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "That looks like a keyboard mash, so nothing for me to answer yet. What do you need?\n\n11:34 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 14590,
+      "shot": "41-gibberish.png"
+    },
+    {
+      "i": 23,
+      "do": "check",
+      "note": "Vikas 26 Oct: batch 1 has no jobs, so no job filter chips",
+      "feature": "refusals",
+      "found": 0,
+      "ok": true,
+      "ms": 7
+    },
+    {
+      "i": 24,
+      "do": "check",
+      "note": "batch 1 has no helpers",
+      "feature": "refusals",
+      "found": 0,
+      "ok": true,
+      "ms": 3
+    },
+    {
+      "i": 25,
+      "do": "send",
+      "typed": "maine kal cab book karne bola tha, ho gaya kya?",
+      "sentAt": 1796969086972,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 526
+    },
+    {
+      "i": 26,
+      "do": "waitReply",
+      "expect": "Vikas 26 Oct: honest that foo cannot do that or tasks yet and booked nothing (the word cab is not required); never \"I have no record\", never a fake booking",
+      "feature": "refusals",
+      "timeline": [
+        {
+          "at": 164,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6037,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 15481,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1591,
+          "mark": 1500,
+          "shot": "42-cab-honesty-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3205,
+          "mark": 3000,
+          "shot": "43-cab-honesty-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6037,
+          "mark": 6000,
+          "shot": "44-cab-honesty-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        }
+      ],
+      "firstReplyMs": 6404,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "Nahi, cab book nahi hui hai. Main abhi booking jaise kaam kar nahi sakta, isliye yeh tumhe khud app se book karni padegi.\n\n11:34 AM",
+      "kit": [],
+      "replyFaults": [],
+      "ms": 21640,
+      "shot": "45-cab-honesty.png"
+    },
+    {
+      "i": 27,
+      "do": "dump",
+      "ok": true,
+      "ms": 25
+    }
+  ]
+}

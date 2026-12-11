@@ -1,0 +1,395 @@
+{
+  "journey": "QA3-languages-batch1",
+  "title": "Hindi, Punjabi and Hinglish with real Claude on the batch-1 build",
+  "videos": [
+    "video/page@0f68dd22d4829d128d2b2f3c389bee02.webm"
+  ],
+  "steps": 23,
+  "failed": 0,
+  "out": "C:\\Users\\vikasmit\\foo-pc-gate\\drive\\runs\\2026-12-11T06-22-15-150Z-QA3-languages-batch1",
+  "results": [
+    {
+      "i": 0,
+      "do": "waitFor",
+      "expect": "Welcome card, step 1 of 2",
+      "feature": "install",
+      "ok": true,
+      "ms": 8,
+      "shot": "01-welcome.png"
+    },
+    {
+      "i": 1,
+      "do": "click",
+      "ok": true,
+      "ms": 350
+    },
+    {
+      "i": 2,
+      "do": "waitFor",
+      "expect": "Find your AI card is on screen (the scan may still be running, so rows can say Looking); a key row offers to add a key, labelled Anthropic key or Your own key. Either label is right: this PC may use the signed-in Claude app",
+      "feature": "ai",
+      "ok": true,
+      "ms": 10,
+      "shot": "02-finder.png"
+    },
+    {
+      "i": 3,
+      "do": "waitJs",
+      "note": "Waits until no row is Testing: a helper app has 60 s before \"slow\" (CR-0025), so a fixed 20 s caught the slow Codex probe mid-test (PC run 5, G1 #5, QA2 #3).",
+      "expect": "scan settled: no row still says Looking or Testing; each row shows found or a plain reason; a key row (Anthropic key or Your own key) waits for a key; Claude (your AI) may show as signed in",
+      "feature": "ai",
+      "ok": true,
+      "ms": 22418,
+      "shot": "03-finder-tested.png"
+    },
+    {
+      "i": 4,
+      "do": "click",
+      "note": "Add key on the Anthropic key row: opens the Secret box",
+      "ok": true,
+      "notRun": "needs a real Anthropic API key; this run uses the signed-in Claude app",
+      "ms": 0
+    },
+    {
+      "i": 5,
+      "do": "waitFor",
+      "expect": "Secret box asks for the Anthropic key",
+      "feature": "ai",
+      "ok": true,
+      "notRun": "needs a real Anthropic API key; this run uses the signed-in Claude app",
+      "ms": 0
+    },
+    {
+      "i": 6,
+      "do": "fill",
+      "note": "the key typed into foo's own Secret box, masked",
+      "ok": true,
+      "notRun": "needs a real Anthropic API key; this run uses the signed-in Claude app",
+      "ms": 0
+    },
+    {
+      "i": 7,
+      "do": "click",
+      "ok": true,
+      "notRun": "needs a real Anthropic API key; this run uses the signed-in Claude app",
+      "ms": 0
+    },
+    {
+      "i": 8,
+      "do": "wait",
+      "expect": "the Anthropic key row shows works",
+      "feature": "ai",
+      "ok": true,
+      "notRun": "needs a real Anthropic API key; this run uses the signed-in Claude app",
+      "ms": 0
+    },
+    {
+      "i": 9,
+      "do": "clickIf",
+      "note": "more than one AI works: pick the key, not the Claude app",
+      "finderWaitMs": 62,
+      "found": 0,
+      "ok": true,
+      "ms": 65
+    },
+    {
+      "i": 10,
+      "do": "clickIf",
+      "found": 0,
+      "ok": true,
+      "ms": 12
+    },
+    {
+      "i": 11,
+      "do": "clickIf",
+      "note": "only the key works: Use it",
+      "found": 1,
+      "ok": true,
+      "ms": 404
+    },
+    {
+      "i": 12,
+      "do": "waitFor",
+      "expect": "step 2 of 2: name card; the finder collapsed to one line, Using Anthropic key or Using Claude (your AI), whichever AI path this PC uses",
+      "feature": "name",
+      "ok": true,
+      "ms": 67,
+      "shot": "04-step2.png"
+    },
+    {
+      "i": 13,
+      "do": "expectText",
+      "note": "foo uses the key, not the Claude app",
+      "text": "Using Claude (your AI)\n11:52 AM",
+      "ok": true,
+      "ms": 18
+    },
+    {
+      "i": 14,
+      "do": "click",
+      "ok": true,
+      "ms": 443
+    },
+    {
+      "i": 15,
+      "do": "wait",
+      "expect": "warm hello with three things to try; composer unlocked",
+      "feature": "chat",
+      "ok": true,
+      "ms": 10009,
+      "shot": "05-first-chat.png"
+    },
+    {
+      "i": 16,
+      "do": "send",
+      "typed": "नमस्ते! आज शाम के लिए कोई आसान सब्ज़ी बताओ, दो लाइन में।",
+      "sentAt": 1796970180235,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 451
+    },
+    {
+      "i": 17,
+      "do": "waitReply",
+      "expect": "Hindi in Devanagari is answered in Devanagari",
+      "feature": "chat",
+      "timeline": [
+        {
+          "at": 28,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        },
+        {
+          "at": 299,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 7628,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 10424,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1746,
+          "mark": 1500,
+          "shot": "06-q3-hindi-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3179,
+          "mark": 3000,
+          "shot": "07-q3-hindi-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6013,
+          "mark": 6000,
+          "shot": "08-q3-hindi-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 7619,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "नमस्ते! आज शाम के लिए आलू-शिमला मिर्च बना लीजिए: तेल में जीरा चटकाकर कटे आलू 5 मिनट भूनें, फिर शिमला मिर्च, हल्दी, नमक और धनिया पाउडर डालें।\nढककर 8-10 मिनट धीमी आँच पर पकाएँ, ऊपर से थोड़ा गरम मसाला और हरा धनिया डाल दें। 🌿\n\n11:53 AM",
+      "kit": [],
+      "replyFaults": [],
+      "endState": true,
+      "ms": 16599,
+      "shot": "09-q3-hindi.png"
+    },
+    {
+      "i": 18,
+      "do": "send",
+      "typed": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੰਮੀ ਦੇ ਜਨਮਦਿਨ ਲਈ ਕਿਹੜਾ ਕੇਕ ਵਧੀਆ ਰਹੇਗਾ? ਦੋ ਲਾਈਨਾਂ ਵਿੱਚ।",
+      "sentAt": 1796970197609,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 476
+    },
+    {
+      "i": 19,
+      "do": "waitReply",
+      "expect": "Punjabi in Gurmukhi is answered in Gurmukhi, letters shown properly",
+      "feature": "chat",
+      "timeline": [
+        {
+          "at": 84,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6261,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 11296,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1518,
+          "mark": 1500,
+          "shot": "10-q3-punjabi-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3226,
+          "mark": 3000,
+          "shot": "11-q3-punjabi-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6261,
+          "mark": 6000,
+          "shot": "12-q3-punjabi-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        }
+      ],
+      "firstReplyMs": 6964,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੰਮੀ ਦੇ ਜਨਮਦਿਨ ਲਈ ਫਰੈਸ਼ ਫਰੂਟ ਜਾਂ ਪਾਈਨਐਪਲ ਕੇਕ ਵਧੀਆ ਰਹੇਗਾ: ਹਲਕਾ, ਘੱਟ ਮਿੱਠਾ ਅਤੇ ਲਗਭਗ ਹਰ ਕਿਸੇ ਨੂੰ ਪਸੰਦ ਆਉਂਦਾ ਹੈ।\nਜੇ ਮੰਮੀ ਨੂੰ ਦੇਸੀ ਸੁਆਦ ਪਸੰਦ ਹੈ ਤਾਂ ਰਸਮਲਾਈ ਕੇਕ ਲੈ ਲਓ, ਉਹ ਖ਼ਾਸ ਵੀ ਲੱਗਦਾ ਹੈ। 🌿\n\n11:53 AM",
+      "kit": [],
+      "replyFaults": [],
+      "endState": true,
+      "ms": 17316,
+      "shot": "13-q3-punjabi.png"
+    },
+    {
+      "i": 20,
+      "do": "send",
+      "typed": "yaar kal office jaldi jaana hai, 9 baje pahunchna hai aur raste mein 45 min lagte hain. alarm kitne baje lagau?",
+      "sentAt": 1796970215816,
+      "sent": true,
+      "before": 0,
+      "ok": true,
+      "ms": 424
+    },
+    {
+      "i": 21,
+      "do": "waitReply",
+      "expect": "Hinglish is answered in Hinglish with a sensible alarm time (7 to 8 am)",
+      "feature": "chat",
+      "timeline": [
+        {
+          "at": 135,
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 7345,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 1
+        },
+        {
+          "at": 10546,
+          "badges": [],
+          "reactions": [],
+          "thinking": false,
+          "streaming": 0
+        }
+      ],
+      "watchShots": [
+        {
+          "at": 1599,
+          "mark": 1500,
+          "shot": "14-q3-hinglish-wait-1.5s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 3059,
+          "mark": 3000,
+          "shot": "15-q3-hinglish-wait-3.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        },
+        {
+          "at": 6166,
+          "mark": 6000,
+          "shot": "16-q3-hinglish-wait-6.0s.png",
+          "badges": [],
+          "reactions": [],
+          "thinking": true,
+          "streaming": 0
+        }
+      ],
+      "firstReplyMs": 7283,
+      "newBubbles": 1,
+      "reactions": [],
+      "ok": true,
+      "duplicates": 0,
+      "lastReply": "Alarm 7:15 AM ka lagao, kal Sat 12 Dec ke liye. 8:15 AM pe nikloge toh 9:00 AM tak pahunch jaoge, aur taiyaar hone ke liye poora ek ghanta milega.\n\nAgar taiyaar hone mein kam time lagta hai toh 7:30 AM bhi chalega, par traffic ke liye 10 minute ka gap rakhna. 🌿\n\n11:53 AM",
+      "kit": [],
+      "replyFaults": [
+        "reply has what must not show: \" 8:15\""
+      ],
+      "ms": 16597,
+      "shot": "17-q3-hinglish.png",
+      "late": true
+    },
+    {
+      "i": 22,
+      "do": "dump",
+      "ok": true,
+      "ms": 79
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"t":1796970262148,"lvl":"info","mod":"main","evt":"APP_STARTED"}
+{"t":1796970275358,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"claude-cli:ok","ms":7263}
+{"t":1796970290292,"lvl":"info","mod":"engine","evt":"ai.verify","kind":"codex-cli:UNKNOWN","ms":14888}
+{"t":1796970312488,"lvl":"info","mod":"engine","evt":"prompt","kind":"PROMPT_PLACEHOLDER_EMPTY"}
+{"t":1796970319855,"lvl":"info","mod":"engine","evt":"chat.intake_kind","kind":"setting"}
+{"t":1796970338003,"lvl":"info","mod":"main","evt":"APP_STARTED"}
