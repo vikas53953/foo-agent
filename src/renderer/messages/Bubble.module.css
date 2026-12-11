@@ -515,7 +515,9 @@
   top: 50%;
   display: flex;
   align-items: center;
-  gap: 0;
+  /* An IconButton's 40px hit box reaches 2px past each side of its layout box (02 F5, U-5), so two of them need this 4px
+   * between them or their hit areas overlap by 4px. */
+  gap: var(--s0);
   transform: translateY(-50%);
   opacity: 0;
   pointer-events: none;
