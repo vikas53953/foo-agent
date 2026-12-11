@@ -32,6 +32,33 @@ describe('J19 · a chat reply cut off by a restart', () => {
     });
   }
 
+  // CR-0066 (no 👀 on a plain chat message): real-PC gate 8cc71ed QA5 step 19 showed the dead engine's 👀 for 1.6 s after
+  // reopening, until the new turn's Thinking row came up. The 👀 is the old engine's; the new one has not taken the message.
+  it("the old engine's 👀 is cleared before the new engine takes the message again (CR-0066)", async () => {
+    h = jobHarness({ script: [intake(envelope('Old engine answer.'), { delayMs: 30_000 })] });
+    const userId = h.userSays('any news today?');
+    await untilStill(() => h!.message(userId).badge === 'seen', 'the message is seen');
+    const before = h.txs.length;
+    restartEngine(h, [intake(envelope('Here is the news.'))], { safeMode: false, cleanStart: true }, undefined, { killed: true });
+    await h.settle();
+    const sets = h.txs
+      .slice(before)
+      .flatMap((x) => x.ops)
+      .flatMap((op) => (op.op === 'update' && op.id === userId ? [(op as { set: Record<string, unknown> }).set] : []));
+    expect(sets[0]).toMatchObject({ badge: null });
+    expect(replies().map((m) => m.text)).toEqual(['Here is the news.']);
+    expect(h.message(userId).badge).toBeNull();
+  });
+
+  it('a cut-off message held by safe mode shows no 👀 while it waits (CR-0066)', async () => {
+    h = jobHarness({ script: [intake(envelope('Old engine answer.'), { delayMs: 30_000 })] });
+    const userId = h.userSays('any news today?');
+    await untilStill(() => h!.message(userId).badge === 'seen', 'the message is seen');
+    restartEngine(h, [intake(envelope('Here is the news.'))], { safeMode: true, cleanStart: false }, undefined, { killed: true });
+    await h.settle();
+    expect(h.message(userId).badge).toBeNull();
+  });
+
   it('messages still waiting for the lane are answered too, oldest first, each once', async () => {
     h = jobHarness({ script: [intake(envelope('Old engine answer.'), { delayMs: 30_000, once: false })] });
     const first = h.userSays('any news today?');

@@ -314,7 +314,11 @@ export class Engine {
       log: (evt, kind) => log(evt, kind),
       // Restart fix (07-2 §4, 08-1 §4.1.2): steers come back from state.json; cut-off chat turns are answered again.
       steerQueueOf: (jobId) => steerQueueOf(o.dataDir, jobId),
-      chat: { cutOff: () => this.lane.cutOffTurns(), answer: (turns) => this.lane.answerCutOff(turns) },
+      chat: {
+        cutOff: () => this.lane.cutOffTurns(),
+        release: (turns) => this.lane.releaseCutOff(turns),
+        answer: (turns) => this.lane.answerCutOff(turns),
+      },
     });
     this.jobs = new JobRunner({
       link: o.link,

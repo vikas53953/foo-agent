@@ -96,6 +96,8 @@ export interface RecoveryDeps {
   /** The chat lane's turns a restart cut off: read before any card is posted, answered once recovery is done. */
   chat?: {
     cutOff(): Promise<CutOffTurn[]>;
+    /** CR-0066: the old engine's 👀 goes from the messages this start answers again (or holds in safe mode). */
+    release(turns: CutOffTurn[]): Promise<void>;
     answer(turns: CutOffTurn[]): void;
   };
 }
@@ -498,6 +500,9 @@ export class JobRecovery {
     // A steer goes back to its job, never to its own intake turn. In safe mode a message that crashed the engine must not
     // run again until "Start normally".
     const chatTurns = turns.filter((x) => !steers.has(x.id));
+    // CR-0066: no 👀 is left from the old engine while no turn of this one is on the message (real-PC gate 8cc71ed, QA5
+    // step 19: 1.6 s of 👀 after reopening, until the new Thinking row came up). A steer keeps its 👀: its job reads it.
+    await this.d.chat?.release(chatTurns);
     if (launch.safeMode) {
       this.heldTurns = chatTurns;
       return;
