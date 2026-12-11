@@ -90,8 +90,7 @@
       "expect": "every control in the chat (answer actions, chips, links) does something visible; nothing covers a bubble's words"
     },
     {
-      "do": "key",
-      "key": "Escape"
+      "do": "closeOverlays"
     },
     {
       "do": "click",

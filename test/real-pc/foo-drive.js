@@ -459,14 +459,17 @@ async function main() {
     }
     return fx;
   };
+  const OVERLAYS = '[role=dialog],[role=alertdialog],[role=menu]';
   const backTo = async (s) => {
     // A suggestion chip fills the message box and hides the other chips; empty it so the next control is on screen again.
     const box = page.locator('[data-testid="composer-field"]');
     if ((await box.count()) && (await box.inputValue().catch(() => ''))) await box.fill('').catch(() => {});
+    // Escape only while something is open: with nothing open, Escape at the XS one-pane size leaves the chat
+    // (03-shell-2 §3.9.4), which took the rest of the sweep off screen (PC gate ba489ad, G2 s12 at a 635 px window).
     for (let k = 0; k < 6; k++) {
+      if (!(await page.locator(OVERLAYS).count())) break;
       await page.keyboard.press('Escape');
       await page.waitForTimeout(150);
-      if (!(await page.locator('[role=dialog],[role=alertdialog],[role=menu]').count())) break;
     }
     if (s.openTid) {
       const back = page.locator('[data-testid="screen-back"]');
@@ -851,6 +854,13 @@ async function main() {
           break;
         case 'key':
           await page.keyboard.press(s.key);
+          break;
+        case 'closeOverlays':
+          // Close menus and dialogs a sweep left open, without the bare Escape that leaves the chat at XS.
+          for (let k = 0; k < 6 && (await page.locator(OVERLAYS).count()); k++) {
+            await page.keyboard.press('Escape');
+            await page.waitForTimeout(150);
+          }
           break;
         case 'send': {
           const field = page.locator('[data-testid="composer-field"]');
