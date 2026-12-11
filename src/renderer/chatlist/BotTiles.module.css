@@ -24,7 +24,8 @@
 .tile:hover:not(:disabled) {
   background: var(--bg-hover);
 }
-.tile[data-state='selected'] {
+.tile[data-state='selected'],
+.tile[data-state='selected']:hover:not(:disabled) {
   background: var(--bg-selected);
 }
 .tile:disabled {

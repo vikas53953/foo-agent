@@ -250,10 +250,30 @@ window.__qa = {
     while (walker.nextNode()) {
       const n = walker.currentNode;
       if (!n.textContent.trim() || !n.parentElement || !this.visible(n.parentElement) || n.parentElement.closest(ov)) continue;
+      // A line is only where it can paint: one-line text clipped with an ellipsis still reports its whole laid-out width
+      // from getClientRects, running on past its row into the next pane (PC gate G1, ba489ad: the chat row preview
+      // "under" the choice card). Cut each line to the box its clipping ancestors (and its own overflow) leave it.
+      const el = n.parentElement;
+      const clip = this.clipRect(el);
+      const own = getComputedStyle(el);
+      if (/(auto|scroll|hidden|clip)/.test(own.overflow + own.overflowY + own.overflowX)) {
+        const er = el.getBoundingClientRect();
+        clip.l = Math.max(clip.l, er.left);
+        clip.t = Math.max(clip.t, er.top);
+        clip.r = Math.min(clip.r, er.right);
+        clip.b = Math.min(clip.b, er.bottom);
+      }
       const range = document.createRange();
       range.selectNodeContents(n);
-      for (const r of range.getClientRects())
-        if (r.width > 4 && r.height > 4) lines.push({ el: n.parentElement, r, text: n.textContent.trim() });
+      for (const raw of range.getClientRects()) {
+        const r = {
+          left: Math.max(raw.left, clip.l),
+          top: Math.max(raw.top, clip.t),
+          right: Math.min(raw.right, clip.r),
+          bottom: Math.min(raw.bottom, clip.b),
+        };
+        if (r.right - r.left > 4 && r.bottom - r.top > 4) lines.push({ el, r, text: n.textContent.trim() });
+      }
     }
     for (const c of ctrls) {
       const cr = c.getBoundingClientRect();
