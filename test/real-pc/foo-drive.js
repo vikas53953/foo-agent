@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { stillWorking, settled } = require('./settle');
 const { replyFaults, replyWords } = require('./reply-check');
+const { nextUndo } = require('./back-to');
 
 const EXE = process.env.FOO_EXE || path.join(process.env.LOCALAPPDATA || '', 'Programs', 'foo', 'foo.exe');
 const ROOT = process.env.FOO_REAL_TEST_DIR || path.join(process.env.USERPROFILE || '.', 'foo-real-test');
@@ -460,15 +461,26 @@ async function main() {
     return fx;
   };
   const OVERLAYS = '[role=dialog],[role=alertdialog],[role=menu]';
+  const screensNow = () =>
+    page.evaluate(() => [...document.querySelectorAll('[data-testid^="screen-"]')].map((e) => e.dataset.testid || ''));
   const backTo = async (s) => {
     // A suggestion chip fills the message box and hides the other chips; empty it so the next control is on screen again.
     const box = page.locator('[data-testid="composer-field"]');
     if ((await box.count()) && (await box.inputValue().catch(() => ''))) await box.fill('').catch(() => {});
     // Escape only while something is open: with nothing open, Escape at the XS one-pane size leaves the chat
     // (03-shell-2 §3.9.4), which took the rest of the sweep off screen (PC gate ba489ad, G2 s12 at a 635 px window).
-    for (let k = 0; k < 6; k++) {
-      if (!(await page.locator(OVERLAYS).count())) break;
-      await page.keyboard.press('Escape');
+    // A screen the last control opened (Settings from the footer) is left by its own back button, or the next control
+    // is clicked with its destination already open, or sits behind that screen (PC gate 8cc71ed, G1 s29).
+    for (let k = 0; k < 8; k++) {
+      const undo = nextUndo({ overlays: await page.locator(OVERLAYS).count(), screens: await screensNow() }, s.baseScreens || []);
+      if (!undo) break;
+      if (undo === 'escape') await page.keyboard.press('Escape');
+      else
+        await page
+          .locator('[data-testid="screen-back"]')
+          .first()
+          .click({ timeout: 2_000 })
+          .catch(() => {});
       await page.waitForTimeout(150);
     }
     if (s.openTid) {
@@ -509,7 +521,9 @@ async function main() {
   const sweep = async (s) => {
     if (!fs.existsSync(INPAGE_FILE)) return { blocked: `crawler helpers not found at ${INPAGE_FILE}`, controls: [] };
     await page.evaluate(fs.readFileSync(INPAGE_FILE, 'utf8'));
-    await backTo(s);
+    // Where the sweep begins is where it returns to between controls; a menu or dialog still open is closed first.
+    await backTo({ ...s, baseScreens: await screensNow() });
+    s = { ...s, baseScreens: await screensNow() };
     const skip = new Set([
       ...REFUSED_TIDS,
       ...(s.skip || []),
