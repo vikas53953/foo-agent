@@ -34,7 +34,7 @@ import { DateSeparator, StickyDate } from './DateSeparator';
 import { JumpToLatest } from './JumpToLatest';
 import { LoadOlder, StartOfChat } from './LoadOlder';
 import styles from './MessageList.module.css';
-import { REVEAL_EVENT, takeReveal } from './reveal';
+import { LATEST_EVENT, REVEAL_EVENT, takeReveal } from './reveal';
 import { MessageView, WaBubble, messageAccessibleName, runRowCommand, senderOf, type RowCtx } from './Bubble';
 import { AskPill } from './AskPill'; // R1 T6
 import { MessageDialogs } from './MessageDialogs';
@@ -707,6 +707,15 @@ export function MessageList({ chat, unread }: { chat: ChatRow; unread: { count: 
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior: reduced ? 'auto' : 'smooth' });
   };
+  const jumpNow = useRef(jump);
+  jumpNow.current = jump;
+  useEffect(() => {
+    const onLatest = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === chat.id) jumpNow.current();
+    };
+    window.addEventListener(LATEST_EVENT, onLatest);
+    return () => window.removeEventListener(LATEST_EVENT, onLatest);
+  }, [chat.id]);
 
   return (
     <div ref={areaRef} className={styles.area} data-wide={wide || undefined}>
